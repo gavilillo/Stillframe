@@ -10,8 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases"><img src="https://img.shields.io/github/v/release/gavilillo/Stillframe?include_prereleases&sort=semver&label=version&color=000000&labelColor=1b1b1b&style=flat-square" alt="Latest version"></a>
-  <a href="../../releases"><img src="https://img.shields.io/github/release-date-pre/gavilillo/Stillframe?label=released&color=000000&labelColor=1b1b1b&style=flat-square" alt="Release date"></a>
+  <a href="../../releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstillframeengine.pages.dev%2Fapi%2Frelease&query=%24.tag&label=version&color=000000&labelColor=1b1b1b&style=flat-square" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-000000?labelColor=1b1b1b&style=flat-square" alt="Windows 10 | 11">
 </p>
 
