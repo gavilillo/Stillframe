@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in the editor or in an exported game doesn't work as expected.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Stillframe version
+      description: Shown in Help > About Stillframe.
+      placeholder: 0.4.0-alpha
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Editor
+        - Playtest (inside the editor)
+        - Exported Windows game (.exe)
+        - Exported HTML game
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a map
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Errors
+      description: Copy anything shown in the Output panel, or Logs/player.log for exported games.
+      render: text
+  - type: input
+    id: os
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 23H2

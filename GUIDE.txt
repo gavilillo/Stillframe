@@ -1,6 +1,6 @@
 ===============================================================================
                          STILLFRAME  -  THE COMPLETE GUIDE
-                  From zero to your first finished game (v0.4 alpha)
+                  From zero to your first finished game (v0.5 alpha)
 ===============================================================================
 
 This guide assumes you know NOTHING about game making or programming.
@@ -210,12 +210,39 @@ PART 5 - ASSETS: IMAGES AND SOUNDS
     bgm / se ..... music / sound effects       (and general image/audio)
   Change it in the Properties panel when the asset is selected.
 
-5.3 Tilesets
-  Select the tileset asset: set its Tile size. Open a map and click the
-  passability button above the palette, then RIGHT-CLICK palette tiles to
-  cycle O (walkable) / X (blocked) / ★ (walkable, drawn over characters).
+5.3 Tilesets and single tile images
+  A tileset is either a SHEET (many tiles in a grid) or a SINGLE image used as
+  one tile. Select the asset and set its Tile size, or tick "Whole image is
+  one tile" for single textures. A single image of any size is scaled to the
+  map's tile size.
+  One map can use several tilesets and any number of single tiles: in the
+  map palette click + and choose:
+    Import tileset sheet ............. a grid of tiles
+    Import single tile images ........ one or more separate textures
+    Import sheet and slice into tiles  cut a sheet into separate tiles first
+  Each sheet gets its own tab; all single tiles share the "Single tiles" tab.
+  Right-click a tab to replace or remove it. The map's MAIN tileset (Map
+  properties) sets the tile size.
+  Passability: click the passability button above the palette, then
+  RIGHT-CLICK palette tiles to cycle O (walkable) / X (blocked) / ★ (walkable,
+  drawn over characters).
 
-5.4 Character sprite sheets (Properties > Sprite Sheet)
+5.4 Slicing a sprite sheet into separate images
+  For a sheet with many pictures in it (UI elements, icons, items, tiles):
+  right-click the image in Assets > Slice Sprite Sheet (or Insert > Sprite
+  Sheet). In the slicer:
+    Automatic ............ finds every separate sprite by itself (uses
+                           transparency, or the top-left colour as background)
+    Grid by cell size .... fixed cells, e.g. 32 x 32, with offset and spacing
+    Grid by cell count ... e.g. 4 columns x 2 rows
+  Then adjust by hand: drag on empty space to draw a slice, drag a slice to
+  move it, drag its corners to resize, arrow keys nudge, Delete removes.
+  Click a slice in the list to rename it or type exact X / Y / size.
+  "Create images" turns every slice into its own image asset of the kind you
+  choose (UI, picture, tileset...). The slices are saved on the sheet, so you
+  can open it again later and re-slice.
+
+5.5 Character sprite sheets (Properties > Sprite Sheet)
   Frames per row .... how many columns (e.g. 3 or 4 or 8)
   Rows .............. how many rows
   Row order ......... which direction each row is: "down, left, right, up"
@@ -665,6 +692,7 @@ game starts, and in the "Script" event command.
   Map ........ sf.transfer(map, x, y, dir) sf.map.getTile / setTile
                sf.map.layer("Roof").visible / .z / .opacity
                sf.map.addLayer(name, z)  sf.map.props
+               tile number = tileset slot x 100000 + index (main tileset = 0)
   Characters . sf.player.x / .y / .dir / .z / .move(route) / .setPos
                sf.event("Bob").move("toward player") / .z / .solid / .props
   Screen ..... sf.fadeOut sf.fadeIn sf.tint sf.flash sf.shake sf.picture.*

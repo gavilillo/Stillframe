@@ -20,7 +20,7 @@ Logic can be built three ways, and they can be mixed in one project: event comma
 
 ## Status
 
-Stillframe is in **alpha** (current version: 0.4.0-alpha). It is usable, but project files and the scripting API may still change between versions. Back up your projects before updating.
+Stillframe is in **alpha** (current version: 0.5.0-alpha). It is usable, but project files and the scripting API may still change between versions. Back up your projects before updating.
 
 ## Download
 
@@ -35,6 +35,8 @@ The installer is not code-signed yet, so Windows SmartScreen may warn you the fi
 **Editor**
 - Your own art and audio: tilesets with any tile size, character sheets, portraits, backgrounds, UI images, music and sounds. The bundled tiles and characters are only defaults for the demo.
 - Tile map editor with user-defined layers. Each layer has a Z order, visibility, opacity and blend mode.
+- Several tilesets per map, plus single-image tiles: import one texture and paint with it next to your tilesets.
+- Sprite sheet slicer: cut a sheet of UI elements, icons or tiles into separate images, automatically or on a grid, then adjust each slice by hand.
 - Collision painting, parallax backgrounds, map lighting, weather and screen filters.
 - Events with multiple pages, conditions and triggers (action button, touch, autorun, parallel).
 - Scene editor for title screens, cutscenes, menus and HUDs, built from images, text and buttons.
