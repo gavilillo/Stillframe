@@ -4,9 +4,15 @@
 
 <p align="center">
   <a href="https://stillframeengine.pages.dev">Website</a> &nbsp;|&nbsp;
-  <a href="../../releases/latest">Download</a> &nbsp;|&nbsp;
+  <a href="../../releases">Download</a> &nbsp;|&nbsp;
   <a href="GUIDE.txt">Guide</a> &nbsp;|&nbsp;
   <a href="../../issues">Report a bug</a>
+</p>
+
+<p align="center">
+  <a href="../../releases"><img src="https://img.shields.io/github/v/release/gavilillo/Stillframe?include_prereleases&sort=semver&label=version&color=000000&labelColor=1b1b1b&style=flat-square" alt="Latest version"></a>
+  <a href="../../releases"><img src="https://img.shields.io/github/release-date-pre/gavilillo/Stillframe?label=released&color=000000&labelColor=1b1b1b&style=flat-square" alt="Release date"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-000000?labelColor=1b1b1b&style=flat-square" alt="Windows 10 | 11">
 </p>
 
 Stillframe is a 2D game engine and editor for story-driven games: exploration, dialogue, horror, mystery, visual novels and small RPGs. You build maps, place events and write dialogue in the editor, then export a standalone Windows game or a single HTML file.
@@ -20,11 +26,11 @@ Logic can be built three ways, and they can be mixed in one project: event comma
 
 ## Status
 
-Stillframe is in **alpha** (current version: 0.5.0-alpha). It is usable, but project files and the scripting API may still change between versions. Back up your projects before updating.
+Stillframe is in **alpha**. The current version is shown in the badge at the top and on the [Releases](../../releases) page. It is usable, but project files and the scripting API may still change between versions. Back up your projects before updating.
 
 ## Download
 
-The installer is on the [Releases](../../releases/latest) page, and you can also get it from the [website](https://stillframeengine.pages.dev).
+The installer for the newest version is at the top of the [Releases](../../releases) page, and you can also get it from the [website](https://stillframeengine.pages.dev).
 
 The installer is not code-signed yet, so Windows SmartScreen may warn you the first time you run it. Choose *More info*, then *Run anyway*.
 
