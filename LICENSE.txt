@@ -1,0 +1,60 @@
+STILLFRAME END USER LICENSE AGREEMENT
+
+Copyright (c) 2026 Stillframe. All rights reserved.
+
+By installing or using Stillframe (the "Software") you agree to these terms.
+If you do not agree, do not install or use the Software.
+
+1. WHAT YOU MAY DO
+   - Install and use the Software, free of charge, to make games and other
+     projects.
+   - Sell, give away and publish the games you make with it, commercially or
+     not, without paying anything to Stillframe.
+
+2. YOUR GAMES ARE YOURS
+   Everything you create (your stories, art, music, maps, scripts and other
+   content) belongs to you. Stillframe claims no ownership of it.
+
+3. WHAT YOU MAY NOT DO
+   - Copy, share, rent, sell or redistribute the Software itself, or any part
+     of it, except the engine files that the Software places inside your
+     exported games, and only as part of those games.
+   - Modify, decompile, disassemble or reverse engineer the Software, or create
+     derivative works of it, including other engines or editors based on its
+     code.
+   - Remove, hide, alter or bypass the "Made with Stillframe" splash screen,
+     the MadeWithStillframe.txt file, or the integrity checks in exported
+     games, except through an option officially provided by Stillframe.
+   - Remove or change any copyright or license notice in the Software.
+
+4. EXPORTED GAMES
+   Exported games contain a copy of the Stillframe engine runtime. You may
+   distribute it only inside your games, unmodified. Your players may play your
+   games without accepting this agreement.
+
+5. OWNERSHIP
+   The Software, its code, design, logo and the name "Stillframe" are owned by
+   Stillframe and are protected by copyright and other laws. This agreement
+   gives you a license to use the Software. It does not sell it to you.
+
+6. PRE-RELEASE SOFTWARE
+   This is alpha software. It may contain bugs, and features may change or be
+   removed in future versions. Keep backups of your projects.
+
+7. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+8. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT ALLOWED BY LAW, STILLFRAME IS NOT LIABLE FOR ANY
+   DAMAGES ARISING FROM THE USE OF, OR INABILITY TO USE, THE SOFTWARE,
+   INCLUDING LOSS OF DATA OR PROJECTS.
+
+9. TERMINATION
+   This license ends automatically if you break these terms. When it ends you
+   must stop using the Software and delete all copies of it. Games you
+   published before that remain yours.
+
+10. CHANGES
+   Future versions of the Software may come with an updated agreement.

@@ -1,0 +1,889 @@
+===============================================================================
+                         STILLFRAME  -  THE COMPLETE GUIDE
+                  From zero to your first finished game (v0.4 alpha)
+===============================================================================
+
+This guide assumes you know NOTHING about game making or programming.
+Read it top to bottom once, then use it as a reference. Every word in
+CAPITALS the first time it appears is explained in PART 3 (Definitions).
+
+Inside the editor you can also open:  Help > Tutorials  (interactive lessons
+that point at the real buttons), Help > Stillscript Reference and
+Help > Scripting API Reference.
+
+-------------------------------------------------------------------------------
+CONTENTS
+-------------------------------------------------------------------------------
+  PART 1   What Stillframe is
+  PART 2   Installing and starting a project
+  PART 3   Definitions (every word you will meet)
+  PART 4   A tour of the editor
+  PART 5   Assets: images and sounds
+  PART 6   Maps, layers and collision
+  PART 7   Events: everything that "happens"
+  PART 8   All event commands, explained
+  PART 9   Message text codes
+  PART 10  Characters, portraits and the party
+  PART 11  Items
+  PART 12  Scenes: title screens, cutscenes, menus, HUDs
+  PART 13  The Database: switches, variables, data tables
+  PART 14  Game Settings, group by group
+  PART 15  Stillscript from zero (the simple language)
+  PART 16  JavaScript from zero (the full language)
+  PART 17  Testing and debugging
+  PART 18  Exporting your game
+  PART 19  Lessons: build real things step by step
+  PART 20  Problems and solutions
+  PART 21  Keyboard shortcuts
+
+
+===============================================================================
+PART 1 - WHAT STILLFRAME IS
+===============================================================================
+
+Stillframe is a 2D game ENGINE plus EDITOR made for story-driven games:
+exploration, dialogue, choices, horror, mystery, adventure, visual novels,
+point-and-click, small RPGs.
+
+  - The EDITOR is the program you build the game in (maps, characters,
+    dialogue, menus...).
+  - The ENGINE (also called the RUNTIME) is the part that PLAYS the game. It
+    is packed inside every game you export.
+
+You can build a whole game without writing code (using EVENTS and COMMANDS,
+picked from lists), with a very simple text language called STILLSCRIPT, or
+with full JAVASCRIPT. You can mix all three in the same game.
+
+Nothing is forced on you: layers, menus, keys, words shown on screen, sprite
+animation, splash screens and much more can be changed. If something is not
+in a menu, a script can still do it.
+
+
+===============================================================================
+PART 2 - INSTALLING AND STARTING A PROJECT
+===============================================================================
+
+2.1 Installing
+  Run  Stillframe-Setup-<version>.exe . Windows may show "Windows protected
+  your PC" because the installer is not signed yet: click "More info" then
+  "Run anyway". Choose a folder, finish, and open Stillframe from the Start
+  Menu or the Desktop.
+
+2.2 Your first project
+  1. File > New Project (Ctrl+N).
+  2. Type a name. Choose a TEMPLATE:
+       Starter - a small house, a garden, two characters, a title screen,
+                 a few events. Best for learning.
+       Blank   - one empty map and nothing else.
+  3. Click Create. In the desktop app a folder is made in
+     Documents\Stillframe Projects\<Name>\  with your project file
+     (<Name>.sfproj) and a Builds\ folder for exported games.
+  4. Press F5 to play it right away.
+
+2.3 Saving
+  Ctrl+S saves. The title bar shows * when there are unsaved changes.
+  Stillframe also keeps an automatic backup; if the program closes
+  unexpectedly, the Start Page offers to recover it.
+
+2.4 Running in a browser instead
+  Developers can run "npm run serve" in the source folder and open
+  http://localhost:5173 . Projects are then saved as .sfproj files wherever
+  you choose.
+
+
+===============================================================================
+PART 3 - DEFINITIONS
+===============================================================================
+
+ASSET ............ Any file you import: an image or a sound.
+TILESET .......... An image cut into equal squares (TILES), used to paint maps.
+TILE ............. One square of a tileset (usually 32x32 pixels).
+TILE SIZE ........ The width/height of one tile in pixels. Set per tileset.
+PASSABILITY ...... Per tile: O = can walk, X = blocks, ★ = can walk and is drawn
+                   above characters (tree tops, door frames).
+MAP .............. A grid of tiles the player walks around in (a room, a
+                   street, a forest).
+LAYER ............ One sheet of tiles on a map. Maps can have as many layers as
+                   you want, each with a name and a Z ORDER.
+Z ORDER .......... A number that decides what is drawn on top. Lower numbers
+                   are drawn first (behind). Characters are at 0, so a layer at
+                   -10 is under them and a layer at +10 is over them.
+COLLISION LAYER .. A special map layer where you paint "blocked" or "force
+                   passable" squares, overriding the tileset passability.
+EVENT ............ Anything on a map that can do something: an NPC, a door, a
+                   note on the floor, an invisible trigger, a cutscene.
+PAGE ............. An event has one or more pages. Each page has its own
+                   look, CONDITIONS, TRIGGER and COMMANDS. The LAST page whose
+                   conditions are all true is the active one.
+CONDITION ........ A requirement for a page: a switch is ON, a variable is at
+                   least some value, the player has an item...
+TRIGGER .......... What starts an event page: Action button (player presses
+                   confirm next to it), Player touch (player walks into it),
+                   Autorun (starts by itself, player can't move until it ends),
+                   Parallel (runs by itself in the background, in a loop).
+SOLID ............ An event that blocks the player (like a person). Non-solid
+                   events can be walked over (doors on the floor, triggers).
+COMMAND .......... One instruction inside an event: Show Text, Set Switch,
+                   Transfer Player, Play Sound... (PART 8 lists them all).
+COMMON EVENT ..... A list of commands that is not on a map. Any event can
+                   "call" it. Good for things you reuse (a scare, a save point).
+SCENE ............ A free-form screen made of objects (images, text, buttons,
+                   rectangles) placed anywhere: title screens, CG cutscenes,
+                   endings, menus, HUDs.
+SCENE OBJECT ..... One image/text/button/rectangle inside a scene.
+OVERLAY .......... A scene shown ON TOP of a map (a HUD, an inventory screen,
+                   point-and-click hotspots). A MODAL overlay blocks movement.
+CHARACTER ........ A person in your story: name, name color, walking SPRITE and
+                   PORTRAITS.
+SPRITE ........... The small walking picture of a character (a SPRITE SHEET
+                   holds all frames: rows = directions, columns = steps).
+PORTRAIT ......... A big face/body picture shown next to dialogue. A character
+                   can have many (normal, happy, sad... called EXPRESSIONS).
+PARTY ............ The characters travelling with the player. The first one is
+                   the player; the others are FOLLOWERS that walk behind.
+ITEM ............. Something the player can own (Old Key, Photo, Coin).
+SWITCH ........... A true/false memory (ON/OFF). "doorOpen", "metTheGhost".
+VARIABLE ......... A memory that holds a number or text (or lists/objects from
+                   scripts). "sanity" = 10, "playerName" = "Mia".
+SELF SWITCH ...... A switch (A, B, C, D) that belongs to ONE event only.
+                   Perfect for "this chest is already opened".
+GLOBAL ........... A value kept across ALL save files and new games (unlocked
+                   endings, "has finished the game once").
+DATA TABLE ....... A spreadsheet in the Database for design data (enemy stats,
+                   prices, dialogue lines) that scripts read.
+CUSTOM PROPERTIES  Your own key = value data typed on any item, character,
+                   map, event, scene or scene object.
+SCRIPT ........... A file of code. Either JAVASCRIPT (full programming
+                   language) or STILLSCRIPT (simple story language).
+HOOK ............. A moment the engine tells your scripts about ("every frame",
+                   "a map was entered", "a message appeared").
+SIGNAL ........... Your own named message between scripts (sf.emit / sf.on).
+PLAYTEST ......... Running your game inside the editor to try it (F5).
+EXPORT / BUILD ... Turning your project into a playable game for others: one
+                   HTML file, or a Windows game folder with an .exe.
+SPLASH SCREEN .... The logo screens shown when a game starts. "Made with
+                   Stillframe" is always first; you can add your own.
+SYSTEM TEXT ...... Every word the engine shows by itself ("Save", "Yes",
+                   "GAME OVER"...). All of it can be rewritten or translated.
+
+
+===============================================================================
+PART 4 - A TOUR OF THE EDITOR
+===============================================================================
+
+Like Unity or Unreal, the window is split into PANELS:
+
+  MENU BAR (top) ... File, Edit, View, Insert, Game, Help.
+  TOOLBAR .......... New / Open / Save, Undo / Redo, quick "new" buttons
+                     (Scene, Map, Script, Import), Database, the PLAY / PLAY
+                     FROM START / STOP buttons, Settings, Download Game.
+  EXPLORER (left) .. Tree of everything in your project: Scenes, Maps,
+                     Characters, Items, Common Events, Scripts, Switches &
+                     Variables, Assets. Double-click to open. Right-click for
+                     New / Rename / Duplicate / Delete and more.
+  DOCUMENTS (center) Tabs with whatever you opened: a map, a scene, a script,
+                     the Database, the Game view while playtesting.
+  PROPERTIES (right) Settings of the thing you selected. Click the project name
+                     at the top of the Explorer (or "Settings") to see GAME
+                     SETTINGS.
+  BOTTOM PANEL ..... Assets (all your images and sounds), Output (messages,
+                     errors, sf.log), Live Game (watch and change the running
+                     game).
+  STATUS BAR ....... What is under the mouse, play state, save state, version.
+
+Everything can be undone with Ctrl+Z and redone with Ctrl+Y.
+
+
+===============================================================================
+PART 5 - ASSETS: IMAGES AND SOUNDS
+===============================================================================
+
+5.1 Importing
+  File > Import Assets (Ctrl+I), the Import button, or drag files onto the
+  Assets panel. Images: PNG, JPG, WEBP, GIF. Audio: OGG, MP3, WAV, M4A...
+
+5.2 Kinds
+  Every asset has a KIND that tells the editor where it fits:
+    tileset ...... for painting maps          character .. walking sprite sheet
+    portrait ..... dialogue faces/bodies       picture .... CGs, backgrounds
+    parallax ..... scrolling map backgrounds   overlay .... map light/shadow images
+    bgm / se ..... music / sound effects       (and general image/audio)
+  Change it in the Properties panel when the asset is selected.
+
+5.3 Tilesets
+  Select the tileset asset: set its Tile size. Open a map and click the
+  passability button above the palette, then RIGHT-CLICK palette tiles to
+  cycle O (walkable) / X (blocked) / ★ (walkable, drawn over characters).
+
+5.4 Character sprite sheets (Properties > Sprite Sheet)
+  Frames per row .... how many columns (e.g. 3 or 4 or 8)
+  Rows .............. how many rows
+  Row order ......... which direction each row is: "down, left, right, up"
+                      (8 directions: add downleft, downright, upleft, upright)
+  Walk cycle ........ which columns play while walking, e.g. "0,1,2,1"
+  Standing frame .... the column shown when not moving
+  Animation speed ... frames per second (empty = follows walking speed)
+  Draw offset X/Y ... move the picture away from its tile
+
+
+===============================================================================
+PART 6 - MAPS, LAYERS AND COLLISION
+===============================================================================
+
+6.1 Creating a map
+  Insert > Map (or right-click Maps > New Map). Choose size and tileset.
+
+6.2 The map editor toolbar
+  Tiles (T) / Collision (C) / Events (N) ... what you are editing
+  Select (V) .... drag a box to select; drag it to move; Ctrl+C/X/V, Delete.
+                  "All Layers" makes selections include every layer + events.
+  Pencil (B) .... paint the brush (select several tiles in the palette for a
+                  bigger brush)
+  Rectangle (R) . fill a box        Fill (F) ... flood fill
+  Eraser (E) .... remove tiles      Picker (I or Alt+click) ... copy a tile
+  Grid (G), dim other layers, zoom (Ctrl+wheel), pan (Space+drag or middle
+  mouse), Properties, Play Here (playtest starting on this map).
+
+6.3 Layers (left panel, above the tileset)
+  New maps start with Ground (-30), Decor (-20), Decor 2 (-10), Above (+10).
+  These are only a starting point:
+    +          add a layer         ⧉  duplicate       🗑  delete
+    eye        hide in the editor only
+    name       click to rename (scripts use this name)
+    number     the Z ORDER - change it to reorder
+    In game / Opacity / Blend ... for the selected layer
+  The "Characters & events" row shows where Z 0 is.
+  Keys 1-9 select layers from bottom to top.
+
+6.4 Collision
+  Collision mode (C): paint Block (red X) or Force passable (green O) on top
+  of the tileset rules. Red tint = blocked by the tileset already.
+
+6.5 Map properties (select the map, or "Properties")
+  Name / display name, size, tileset, background color
+  Music (or keep playing / stop), volume
+  Parallax image + speed, overlay image (light/shadow) + opacity + blend
+  Screen tint, Lighting (darkness, player light radius, flicker, color),
+  Weather (rain, storm, snow, fog, dust, embers, leaves), camera zoom and
+  whether the camera can leave the map edges, Custom Properties, notes.
+
+6.6 Start position
+  Game Settings > Start: Start map, X, Y, facing. You can also drag the green
+  START square in the map editor (Select tool or Events mode).
+
+
+===============================================================================
+PART 7 - EVENTS
+===============================================================================
+
+7.1 Creating
+  Events mode (N), double-click an empty tile. Double-click an event to edit
+  it. Right-click a tile for quick options (Quick Door, Quick Message).
+
+7.2 The event editor
+  Name, and PAGES (tabs). Each page has:
+    Conditions ... Switch, a second Switch, Variable >= value, Self Switch,
+                   Item owned, or a Script condition (any expression).
+    Appearance ... Sprite, facing, opacity.
+    Options ...... Trigger, Z order, Solid, autonomous movement (fixed,
+                   random, approach player, run from player, patrol route),
+                   speed, move interval, walking/stepping animation, direction
+                   fix, through (ignores walls), light radius / glow / flicker.
+    Commands ..... the list of things to do (PART 8).
+  Remember: the LAST page whose conditions are met is used. A typical NPC:
+    Page 1: no conditions. "Hello stranger."
+    Page 2: condition switch metBefore. "Oh, you again."
+
+7.3 The command list
+  Double-click the empty line (or press Enter / the + button) to add a
+  command. Drag to reorder. Right-click for copy / paste / disable /
+  "Edit All as Stillscript". The Stillscript button (Ctrl+E) shows the same
+  list as text you can type.
+
+
+===============================================================================
+PART 8 - ALL EVENT COMMANDS
+===============================================================================
+
+MESSAGE
+  Show Text ............ A message box. Pick a speaker (character), an
+                         expression (portrait), side, and window position.
+  Show Choices ......... A list of answers; each answer has its own commands.
+  Notification ......... A small popup ("Got the key!").
+  Text Input ........... The player types text into a variable (names, codes).
+
+FLOW (the order things happen)
+  Conditional Branch ... "If ... then ... else ..." with switches, variables,
+                         self switches, items, party, facing, keys, expressions
+                         or scripts.
+  Loop / Break Loop .... Repeat commands forever until "Break Loop".
+  Repeat N Times ....... Repeat a fixed number of times (or an expression).
+  Label / Jump to Label  Jump to a named place in the list.
+  Wait ................. Pause for some milliseconds.
+  Wait for Key Press ... Pause until the player presses something.
+  Call Common Event .... Run a common event (or a Stillscript section).
+  Exit Event ........... Stop this event now.
+  Comment .............. A note for you; does nothing.
+  Stillscript Block .... Write commands as Stillscript text.
+
+STATE (the game's memory)
+  Set Switch ........... ON, OFF or toggle.
+  Set Variable ......... Set / add / subtract / multiply / divide / modulo with
+                         a number, another variable, a random number, an item
+                         count, the player position, an expression or a script.
+  Set Self Switch ...... This event's A/B/C/D.
+  Change Items ......... Give or take items.
+  Set Global ........... A value kept across all saves.
+  Change Party ......... Add / remove characters.
+
+MAP
+  Change Map Layer ..... Show/hide a tile layer, change its Z, opacity, blend.
+  Transfer Player ...... Go to a map and position, with a fade.
+  Move Route ........... Move a character step by step (see 8.1).
+  Set Position ......... Place an event somewhere.
+  Change Sprite ........ Change the player's or an event's sprite.
+  Followers ............ Show / hide / gather followers.
+  Erase This Event ..... Remove the event until the map reloads.
+  Player Control ....... Lock / unlock movement and the menu.
+  Camera ............... Follow someone, move to a point, zoom.
+  Movement Settings .... Grid / free movement, 8 directions, click to move.
+
+SCENE
+  Go to Scene, Show / Hide Scene Overlay, Return to Map,
+  Change Scene Object (move, fade, rotate, change text or image).
+
+SCREEN
+  Show / Move / Erase Picture, Clear All Pictures, Fade Out / In, Tint,
+  Flash, Shake, Weather, Lighting / Darkness, Screen Filter (grayscale,
+  sepia, invert, blur, hue, saturate, contrast, brightness, custom CSS),
+  Vignette.
+
+AUDIO
+  Play Music, Stop Music, Play Sound.
+
+SYSTEM
+  Open Save Menu, Open Load Menu, Start New Game, Return to Title, Game Over,
+  Quit Game, Countdown Timer, Open Menu Screen, Plugin Command (a command you
+  created with sf.defineCommand), Script (JavaScript).
+
+8.1 Move route words (Move Route command, "move" in Stillscript)
+  up 3, down, left 2, right, forward, backward, random, toward player,
+  away from player, face up/down/left/right/player/away/around,
+  wait 300, speed 4, opacity 0.5, hide, show, through on/off, anim on/off,
+  dirfix on/off, sprite <name>, jump, se <sound>, scale 1.5, z 10,
+  solid on/off.   Separate them with commas: "up 2, face left, wait 500".
+
+
+===============================================================================
+PART 9 - MESSAGE TEXT CODES
+===============================================================================
+
+Type these inside any message:
+  \v[name] ....... value of a variable           \n[Mia] .... a character's name
+  \c[#ff0000] .... change color (\c[0] = normal) \s[20] ...... text speed
+  \w[500] ........ wait 500 ms                    \. .......... wait 0.25 s
+  \| ............. wait 1 s                       \! .......... wait for a key
+  \^ ............. close without waiting          \\ .......... a real backslash
+
+
+===============================================================================
+PART 10 - CHARACTERS, PORTRAITS AND THE PARTY
+===============================================================================
+
+Insert > Character. Set the name, NAME COLOR (used in the message name box),
+walking sprite, and add PORTRAITS: each has an expression name (normal,
+happy, angry...) and an image. "Import..." adds several at once and uses the
+file names as expression names.
+
+The STARTING PARTY is in Game Settings > Start (or right-click a character).
+The first member (★) is the player. Change the party during the game with
+Change Party, "join Theo" / "leave Theo", or sf.party.add("Theo").
+
+
+===============================================================================
+PART 11 - ITEMS
+===============================================================================
+
+Insert > Item. Name, description, icon, "Consumed on use", and ON USE
+commands. Items with On Use commands can be used from the pause menu.
+Leave On Use empty for key items. Add Custom Properties (weight = 2...) for
+your own systems.
+
+
+===============================================================================
+PART 12 - SCENES
+===============================================================================
+
+12.1 What they are for
+  Title screens, CG cutscenes, endings, credits, custom menus, inventories,
+  HUDs, point-and-click rooms.
+
+12.2 The scene editor
+  Add Image / Text / Button / Rectangle. Drag to move, drag the corners to
+  resize, use the Properties panel for exact values: position, size,
+  rotation, opacity, blend mode, color, font, shadow, outline, animation
+  frames, hover image... Snap toggles a grid (size box next to it).
+  Keyboard: arrows nudge (Shift = 10 px), Delete removes, Ctrl+D duplicates,
+  Ctrl+C / Ctrl+V copy and paste, Ctrl+] / Ctrl+[ bring forward / send back.
+
+12.3 Making things clickable
+  Any object with ON CLICK (or ON HOVER) commands is clickable: buttons,
+  invisible hotspots over an image, menu entries.
+
+12.4 Scene properties
+  Background color/image/fit, music, ON START commands (run when shown),
+  ON CANCEL (Esc pressed), Overlay/HUD mode, Custom Properties.
+
+12.5 Title screen
+  Right-click a scene > Set as Title Scene. Give the "New Game" button the
+  command Start New Game, "Continue" the Open Load Menu, "Quit" Quit Game.
+
+12.6 Overlays (HUDs)
+  "Show Scene Overlay" draws a scene over the map. Tick Modal to block the
+  player (inventory screens). "Hide Scene Overlay" removes it.
+
+
+===============================================================================
+PART 13 - THE DATABASE
+===============================================================================
+
+Open with the Database button. Tabs:
+  Switches ...... name + starts ON. Renaming updates every event using it.
+  Variables ..... name + initial value.
+  Items / Characters ... quick overview.
+  Data Tables ... spreadsheets: add rows and columns, rename columns, Import
+                  CSV (paste from Excel / Google Sheets), Copy CSV. The FIRST
+                  column is the row KEY. Red = duplicate key.
+
+IMPORTANT: you do NOT have to create switches and variables here. Scripts
+and Stillscript create them the first time they are used:
+    sanity = 10                      (Stillscript)
+    sf.var("sanity", 10)             (JavaScript)
+The Database is for starting values and for picking them from lists.
+
+
+===============================================================================
+PART 14 - GAME SETTINGS, GROUP BY GROUP
+===============================================================================
+
+Click "Settings" in the toolbar (or the project name in the Explorer).
+
+  Game ............ title, author, version, Save ID (separates save files)
+  Screen .......... resolution, map zoom (any number), Anti-aliasing (smooth
+                    or pixelated), Render resolution (screen = sharp, game
+                    size = retro scaled)
+  Start ........... title scene, start map / position / facing, party,
+                    followers, game over scene
+  Player .......... walk speed, running, save slots, grid or free movement,
+                    8 directions, click to move, camera smoothing
+  Controls ........ built-in keys on/off, your own key bindings
+                    ("KeyJ=ok, KeyE=none"), mouse in menus, right click =
+                    cancel, fullscreen keys, key repeat timing
+  Splash Screens .. "Made with Stillframe" (always) + your own logo / text /
+                    scene screens, in any order
+  Pause Menu ...... on/off, custom menu (a common event), which entries,
+                    order, labels, heading, position, width, quit confirmation
+  Options Screen .. which entries, text speed steps, volume step
+  Message Window .. font, size, speed, lines, portrait height, width, lift,
+                    padding, corners, border, window skin image (9-slice),
+                    colors, name box position, "continue" marker, text blip
+                    frequency and volume
+  Choices ......... where the choice window appears, fixed X/Y, width
+  Notifications, Timer & Game Over ... positions, durations, colors
+  Transitions ..... fade times and color
+  System Text ..... every built-in word (translate your game here)
+  System Sounds ... cursor, confirm, cancel, text blip
+  Export .......... "Click to start" screen, browser icon, export buttons
+
+
+===============================================================================
+PART 15 - STILLSCRIPT FROM ZERO
+===============================================================================
+
+15.1 What "code" is
+  Code is a list of instructions, read from top to bottom, one line at a
+  time. Stillscript lines look almost like a screenplay. You write them in
+  a Stillscript Block command, or in a Stillscript FILE
+  (Insert > Script, then set Language = Stillscript, or Explorer > New >
+  Stillscript File).
+
+  While you type, suggestions appear. Up/Down choose, Tab or Enter inserts,
+  Esc closes, Ctrl+Space opens them. Each suggestion explains what it does.
+
+15.2 Dialogue
+    Mia: I don't like this house.
+    Mia (sad, right): Hello.          <- expression and portrait side
+    Mia: First line
+      second line of the same box      <- indented = same message
+    > The lights flicker.              <- narration (no speaker)
+
+15.3 Comments
+    # anything after # is ignored. Use it to leave notes.
+
+15.4 Variables and math
+    sanity = 10              set
+    sanity -= 2              subtract (also += *= /= %=)
+    sanity = sanity * 2 + random(1, 6)
+    playerName = "Mia"      text goes in quotes
+    doorOpen = on            switches: on / off / toggle
+    [my variable] = 3        names with spaces go in [brackets]
+
+15.5 Conditions (if)
+    if sanity < 3 and has("Old Key")
+      Mia: I can't take this anymore.
+    elif doorOpen
+      Mia: The door is open...
+    else
+      Mia: Fine.
+  The INDENTATION (two spaces) decides what belongs inside the "if".
+  Compare with  =  !=  <  >  <=  >= . Combine with and, or, not.
+
+15.6 Choices
+    choice
+      - Open the door
+        Mia: Here goes.
+        doorOpen = on
+      - Leave
+        exit
+
+15.7 Loops
+    repeat 3
+      shake 4 0.2s
+    while sanity > 0
+      sanity -= 1
+    loop
+      wait key
+      break
+
+15.8 Sections and files
+  A Stillscript file can hold many SECTIONS:
+    == intro ==
+    Mia: Where am I?
+    == basement ==
+    > It's cold down here.
+  Run a section from any event with  call intro  (or the Call Common Event
+  command, or sf.story.call("intro") in JavaScript).
+
+15.9 Every statement
+  Dialogue / narration / choice / notify ........... see above
+  if / elif / else / while / repeat / loop / break . flow
+  label NAME / jump NAME / exit / call NAME ........ jumping around
+  wait 1.5s / wait key ............................. pauses
+  give "Old Key" / give Coin 5 silent / take ... ... items
+  join Theo / leave Theo ....................... party
+  self A on ........................................ self switch
+  global endingA = 1 ............................... value for all saves
+  transfer Basement 5 3 up ......................... change map
+  move player up 2, face left / move nowait Bob ... move routes
+  face Bob player / place this 4 7 down ............ turn / place
+  lock / unlock .................................... player movement
+  camera at 10 4 0.8s / camera follow Bob /
+  camera zoom 3 0.5s / camera player ............... camera
+  movement free dir8=on click=on ................... movement style
+  erase ............................................ remove this event
+  layer Roof hide / layer Fog z=40 opacity=0.5 ..... map layers
+  fade out 1s / fade in 1s ......................... fades
+  tint #200010 0.5 1s / flash #f00 0.3s /
+  shake 8 0.4s ..................................... screen effects
+  weather rain 7 wind=1 ............................ weather
+  lighting 0.85 radius=120 flicker=0.3 ............. darkness
+  filter grayscale 1 2s / vignette 0.7 1s .......... filters
+  picture 1 "CG Kitchen" 0 0 fade=1s /
+  picture move 1 opacity=0 time=1s / picture erase 1  pictures
+  scene "Title Screen" / overlay show HUD /
+  object Logo opacity=0 time=0.5s / return to map .. scenes
+  music Theme 0.8 / music stop 1s / sound Door ..... audio
+  timer start 60 call=TooLate ...................... countdown
+  input playerName "Your name?" max=12 ............. typed text
+  save / load / menu / open options / title /
+  game over / new game / quit ...................... game flow
+  plugin addSanity amount=-10 ...................... your own commands
+  js sf.log("hi") .................................. one line of JavaScript
+  @flash {"color":"#f00"} .......................... any command by type
+
+15.10 Expression functions (use them in if / = / while)
+  has("Item")  item("Coin")  party("Theo")  self("A")  facing("up")
+  held("ok")  pressed("ok")  random(1, 6)  chance(25)  global("endingA")
+  data("Enemies", "slime", "hp")  rows("Enemies")
+  prop("item", "Old Key", "weight")  timer()  abs min max floor ceil round
+  len num text upper lower contains
+  Values: player.x  player.y  player.dir  map  scene  playtime  party.size
+
+15.11 Common mistakes
+  - Wrong indentation: the lines inside an if/choice must be indented more.
+  - Text with spaces needs quotes:  give "Old Key"  (not  give Old Key).
+  - "=" in a condition means "equals", in a normal line it means "set".
+  The red/green status line under every Stillscript box tells you the exact
+  line of a mistake.
+
+
+===============================================================================
+PART 16 - JAVASCRIPT FROM ZERO
+===============================================================================
+
+JavaScript is a real programming language (the one websites use). In
+Stillframe you use it in Script files (Insert > Script) that run when the
+game starts, and in the "Script" event command.
+
+16.1 The absolute basics
+  // a comment
+  let gold = 10;                 // a variable you can change
+  const name = "Mia";           // a constant
+  gold = gold + 5;               // math: + - * / %
+  if (gold > 10) {               // a condition
+    sf.log("rich");
+  } else {
+    sf.log("poor");
+  }
+  for (let i = 0; i < 3; i++) {  // repeat 3 times
+    sf.log(i);
+  }
+  const bag = ["knife", "photo"];        // a list (array)
+  bag.push("key");                        // add to it
+  const stats = { hp: 3, name: "Mia" };  // an object (named values)
+  stats.hp -= 1;
+  function heal(n) { stats.hp += n; }     // a function (reusable code)
+  heal(2);
+
+16.2 await (waiting)
+  Many Stillframe actions take time (messages, fades, moves). Put await in
+  front to wait for them before the next line:
+    await sf.say("Mia:sad", "I don't like this house.");
+    await sf.fadeOut(500);
+
+16.3 The three names you get
+  sf ...... the Stillframe API (everything below)
+  event ... the event running the code (in event Script commands)
+  game .... raw engine state (advanced)
+
+16.4 The API, by topic (Help > Scripting API Reference has examples)
+  Messages ... sf.say(speaker, text) sf.message(text) sf.choice([...])
+               sf.notify(text) sf.input.text(prompt)
+  Memory ..... sf.var(name[, value]) sf.addVar(name, n) sf.switch(name[, v])
+               sf.state.anything = value (saved)  sf.global(name[, value])
+  Items ...... sf.item.add / remove / has / count   sf.party.add / remove
+  Map ........ sf.transfer(map, x, y, dir) sf.map.getTile / setTile
+               sf.map.layer("Roof").visible / .z / .opacity
+               sf.map.addLayer(name, z)  sf.map.props
+  Characters . sf.player.x / .y / .dir / .z / .move(route) / .setPos
+               sf.event("Bob").move("toward player") / .z / .solid / .props
+  Screen ..... sf.fadeOut sf.fadeIn sf.tint sf.flash sf.shake sf.picture.*
+               sf.weather sf.lighting sf.addLight sf.filter sf.vignette
+  Scenes ..... sf.scene(name) sf.object(name) sf.overlay.show / hide
+               sf.tween(object, {opacity: 1}, 800)
+  Camera ..... sf.camera.follow / moveTo / zoom
+  Audio ...... sf.bgm sf.stopBgm sf.se
+  Flow ....... sf.wait(ms) sf.run(commonEvent) sf.story(stillscriptText)
+               sf.story.call(section) sf.cmd({type: ...})
+  Hooks ...... sf.on("update"|"draw"|"drawUI"|"drawWorld"|"step"|"mapEnter"|
+               "sceneEnter"|"newGame"|"save"|"load"|"message"|"choice"|
+               "timerEnd"|"splashDone"|"click", fn)
+  Signals .... sf.emit("name", ...) sf.on / sf.once / sf.off / sf.waitFor
+  Data ....... sf.data("Table"[, key[, column]]) sf.props(kind, name)
+  Drawing UI . sf.ui.button text bar rect image window list toScreen toTile
+  Settings ... sf.settings.anything (live)  sf.text(key, value)
+  Input ...... sf.input.isDown("ok") pressed key keyPressed bind unbind
+  Engine ..... sf.time.fps / scale / paused   sf.defineCommand(name, fn)
+  Save ....... sf.save(slot) sf.load(slot) sf.saveMenu() sf.loadMenu()
+  Debug ...... sf.log sf.warn sf.error  (shown in Output)
+
+16.5 A complete small example: a sanity bar
+  sf.var("sanity", 100);
+  sf.on("drawUI", () => {
+    sf.ui.text("Sanity", 16, 12, { size: 14, shadow: true });
+    sf.ui.bar(16, 30, 160, 10, sf.var("sanity"), 100, { color: "#a33" });
+  });
+  sf.on("step", () => {                 // every step drains sanity
+    if (sf.map.props.scary) sf.addVar("sanity", -1);
+    if (sf.var("sanity") <= 0) sf.gameOver();
+  });
+
+
+===============================================================================
+PART 17 - TESTING AND DEBUGGING
+===============================================================================
+
+  F5 ................. Play (title screen)      Ctrl+F5 .. play from start map
+  Shift+F5 ........... Stop                     Play Here . start on this map
+  Game tab ........... Pause / Step (one frame) / speed 0.25x - 4x / Debugger
+  Live Game panel .... see and EDIT switches, variables, items, globals and
+                       self switches while playing; teleport the player; see
+                       which events run; run common events; FPS graph.
+  F9 (in game) ....... debug overlay
+  Output panel ....... errors with their script and line; sf.log() output
+  Game > Check Project for Problems ... finds missing maps, scenes, sounds,
+                       broken Stillscript, bad expressions, duplicate keys...
+  Game > Clear Playtest Save Files .... start fresh
+
+
+===============================================================================
+PART 18 - EXPORTING YOUR GAME
+===============================================================================
+
+18.1 Download Game (HTML)
+  One .html file that runs in any browser. Upload it to itch.io as an HTML
+  game (zip it, or upload directly).
+
+18.2 Windows App (.exe)  (desktop editor only)
+  Creates  Builds\<Game>\  with <Game>.exe (your icon, name, version),
+  config.ini (resolution, window scale, fullscreen, volumes, text speed,
+  logging, dev tools), README.txt, MadeWithStillframe.txt, <Game>_Data\
+  (game.json, Assets, Scripts, Runtime) and, optionally, a .zip to share.
+  Players just unzip and run the .exe. Rebuilding keeps their Saves folder.
+
+18.3 Splash screens in exports
+  "Made with Stillframe" is always shown first. Your own screens follow
+  (Game Settings > Splash Screens). Editing the engine files of a Windows
+  build makes it refuse to start.
+
+
+===============================================================================
+PART 19 - LESSONS
+===============================================================================
+
+Each lesson uses the STARTER template. Make a new project for them.
+
+LESSON 1 - Make someone talk
+  1. Open the map "Bedroom" (double-click it in the Explorer).
+  2. Click "Events" (or press N). Double-click an empty floor tile.
+  3. Name the event "Cat". Sprite: pick any character sprite.
+  4. In Commands, double-click the empty line > Show Text.
+     Speaker: (none). Text: "Meow." OK.
+  5. Close the event editor. Press F5, walk next to it, press Z.
+
+LESSON 2 - A locked door and a key
+  1. Make an item "Silver Key" (Insert > Item).
+  2. Put an event on a chest: Show Text "You found a key!", then
+     Change Items > add Silver Key, then Set Self Switch A = ON.
+     Add a PAGE 2 with condition Self Switch A, no commands (empty chest).
+  3. Make a door event: Trigger = Player touch, Solid = off, Z = -1.
+     Commands: Conditional Branch > Item "Silver Key" >= 1
+       then: Transfer Player > Outside
+       else: Show Text "It's locked."
+  4. Play and test both cases.
+
+LESSON 3 - Choices and memory
+  In any event add a Stillscript Block:
+    Companion: Do you trust me?
+    choice
+      - Yes
+        trust += 1
+        Companion (happy): Good.
+      - No
+        trust -= 1
+        Companion (sad): ...
+    if trust > 0
+      > She smiles.
+  Watch "trust" change in the Live Game panel while playing.
+
+LESSON 4 - A small cutscene
+    lock
+    fade out 0.5s
+    camera at 8 4 0.8s
+    fade in 0.5s
+    move Stranger left 3, face down
+    Stranger: Finally awake?
+    shake 6 0.3s
+    camera player
+    unlock
+  Use it in an Autorun event with a Self Switch so it plays once:
+  add "self A on" at the end and a page 2 with condition Self Switch A.
+
+LESSON 5 - Your own title screen
+  1. Insert > Scene. Add an Image (background), a Text (title) and two
+     Buttons ("Start", "Quit").
+  2. Start > On Click: Start New Game.  Quit > On Click: Quit Game.
+  3. Right-click the scene > Set as Title Scene. Press F5.
+
+LESSON 6 - A story file
+  1. Explorer > New > Stillscript File. Write:
+       == ghost ==
+       lighting 0.8 radius=90
+       > Something is watching you.
+       sanity -= 5
+  2. On any event: Call Common Event > "ghost" (sections appear in the list),
+     or a Stillscript Block with  call ghost .
+
+LESSON 7 - Map layers and Z order
+  1. In the Layers panel click + and name the layer "Roof", Z = 20.
+  2. Paint roof tiles over a house.
+  3. Make a touch event at the door with:  layer Roof hide .
+     And at the exit:  layer Roof show .
+  Now the roof disappears when you walk inside.
+
+LESSON 8 - A HUD with JavaScript
+  Insert > Script (JavaScript), paste the sanity bar from PART 16.5,
+  play. Then try sf.ui.button("Map", 16, 50, 80, 30) inside the drawUI
+  hook and make it call sf.run("ShowMap").
+
+LESSON 9 - Build your own shop (engines don't include shops - you make them)
+  1. Database > Data Tables > New Table "Shop" with columns id, name, price:
+       potion, Potion, 10
+       lamp,   Lamp,   30
+  2. Make items "Potion" and "Lamp". Set a variable gold = 100 somewhere.
+  3. A JavaScript Script command on the shopkeeper:
+       const rows = sf.data("Shop");
+       const i = await sf.ui.list(rows.map(r => ({ text: r.name, right: r.price + "g" })), { title: "Shop" });
+       if (i >= 0 && sf.var("gold") >= rows[i].price) {
+         sf.addVar("gold", -rows[i].price);
+         sf.item.add(rows[i].name);
+         sf.notify("Bought " + rows[i].name);
+       }
+
+LESSON 10 - Share it
+  1. Game > Check Project for Problems.
+  2. Settings > Splash Screens: add your own logo.
+  3. File > Export Windows App, or Download Game for the browser.
+  4. Send the zip to a friend.
+
+
+===============================================================================
+PART 20 - PROBLEMS AND SOLUTIONS
+===============================================================================
+
+"Nothing happens when I press Z next to the NPC"
+   Its trigger must be Action button, it should be Solid, and you must face
+   it. Non-solid events are triggered by standing on them.
+"The event runs again every time"
+   Use a Self Switch at the end and a second page with that condition.
+"The game freezes after a cutscene"
+   An Autorun event is still active. Give it a page that turns off
+   (self switch) or use "exit".
+"My character walks through walls / can't walk on floor"
+   Check the tileset passability (O/X/★) and the Collision layer.
+"Stillscript says I don't understand ..."
+   Check spelling, quotes around names with spaces, and indentation.
+   The status line shows the line number.
+"A script error appears in Output"
+   It shows the script name and line. Use Run in Playtest and sf.log() to
+   see values. The Live Game panel shows variables live.
+"Sound doesn't play in the browser game"
+   Browsers need a click first; keep "Click to start" on in Settings > Export.
+"Windows says 'Windows protected your PC'"
+   The installer/game isn't code-signed yet: More info > Run anyway.
+
+
+===============================================================================
+PART 21 - KEYBOARD SHORTCUTS
+===============================================================================
+
+EDITOR
+  Ctrl+N new  Ctrl+O open  Ctrl+S save  Ctrl+Shift+S save as  Ctrl+I import
+  Ctrl+Z undo  Ctrl+Y redo  F2 rename  F5 play  Ctrl+F5 play from start
+  Shift+F5 stop  Ctrl+Shift+B download game  Ctrl+Shift+E export .exe
+MAP EDITOR
+  1-9 layers  T tiles  C collision  N events  V select  B pencil
+  R rectangle  F fill  E eraser  I picker  G grid  Space+drag pan
+  Ctrl+wheel zoom  Ctrl+A select all  Ctrl+C/X/V copy/cut/paste  Del delete
+COMMAND LISTS
+  Enter edit  Ctrl+E Stillscript view  Ctrl+C/V copy/paste  Del delete
+CODE EDITORS
+  Ctrl+Space suggestions  Tab/Enter accept  Esc close  Ctrl+/ comment
+  Tab indent  Shift+Tab unindent
+IN GAME (default keys - all changeable)
+  Arrows / WASD move  Z / Enter / Space confirm  X / Esc menu, cancel
+  Shift run  Ctrl skip text  F4 / F11 / Alt+Enter fullscreen  F9 debug (playtest)
+
+-------------------------------------------------------------------------------
+Made with care. Have fun making strange, sad, scary and beautiful games.
+-------------------------------------------------------------------------------

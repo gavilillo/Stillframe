@@ -1,0 +1,146 @@
+<p align="center">
+  <img src="docs/images/banner.png" alt="Stillframe" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://stillframeengine.pages.dev">Website</a> &nbsp;|&nbsp;
+  <a href="../../releases/latest">Download</a> &nbsp;|&nbsp;
+  <a href="GUIDE.txt">Guide</a> &nbsp;|&nbsp;
+  <a href="../../issues">Report a bug</a>
+</p>
+
+Stillframe is a 2D game engine and editor for story-driven games: exploration, dialogue, horror, mystery, visual novels and small RPGs. You build maps, place events and write dialogue in the editor, then export a standalone Windows game or a single HTML file.
+
+Logic can be built three ways, and they can be mixed in one project: event commands picked from lists, Stillscript (a plain-text story language), or JavaScript.
+
+![The map editor](docs/images/map-editor.png)
+
+> [!NOTE]
+> **Use your own art.** The screenshots show the starter demo, built with the default tiles, characters and portraits that come with Stillframe so you have something to learn with. Your game doesn't have to look like this: import your own tilesets (any tile size from 8 to 256 px), character sheets, portraits, backgrounds, UI images, music and sound effects.
+
+## Status
+
+Stillframe is in **alpha** (current version: 0.4.0-alpha). It is usable, but project files and the scripting API may still change between versions. Back up your projects before updating.
+
+## Download
+
+The installer is on the [Releases](../../releases/latest) page, and you can also get it from the [website](https://stillframeengine.pages.dev).
+
+The installer is not code-signed yet, so Windows SmartScreen may warn you the first time you run it. Choose *More info*, then *Run anyway*.
+
+**Requirements:** Windows 10 or 11 (64-bit), about 400 MB of disk space.
+
+## Features
+
+**Editor**
+- Your own art and audio: tilesets with any tile size, character sheets, portraits, backgrounds, UI images, music and sounds. The bundled tiles and characters are only defaults for the demo.
+- Tile map editor with user-defined layers. Each layer has a Z order, visibility, opacity and blend mode.
+- Collision painting, parallax backgrounds, map lighting, weather and screen filters.
+- Events with multiple pages, conditions and triggers (action button, touch, autorun, parallel).
+- Scene editor for title screens, cutscenes, menus and HUDs, built from images, text and buttons.
+- Database for characters, portraits, items, switches, variables and data tables.
+- Code editors with autocomplete, signatures and inline documentation.
+- Playtesting inside the editor, with pause, frame step, speed control and a live variable inspector.
+
+**Runtime**
+- Message windows with speaker names, portrait expressions, text codes, choices and text input.
+- Grid or free movement, 4 or 8 directions, click-to-move, configurable controls and key bindings.
+- Save slots, an options screen and a pause menu, all configurable or replaceable with your own.
+- All system text can be replaced, for translations or a different tone.
+- A JavaScript API (`sf`) with hooks, signals, an immediate-mode UI and access to game state.
+
+**Export**
+- A Windows game folder with its own `.exe`, icon and `config.ini`. Players don't have to install anything.
+- A single self-contained `.html` file, suitable for itch.io and other web hosts.
+
+<table>
+  <tr>
+    <td><img src="docs/images/event-editor.png" alt="Event editor"></td>
+    <td><img src="docs/images/game.png" alt="Playtest"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Event editor</sub></td>
+    <td align="center"><sub>Playtesting inside the editor</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/scene-editor.png" alt="Scene editor"></td>
+    <td><img src="docs/images/autocomplete.png" alt="Script editor"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Scene editor</sub></td>
+    <td align="center"><sub>Script editor with autocomplete</sub></td>
+  </tr>
+</table>
+
+## Getting started
+
+1. Install Stillframe and open it.
+2. Create a project with **File > New Project** and choose the *Starter Demo* template.
+3. Press **F5** to play it.
+4. Open **Help > Tutorials** for guided lessons at three levels (Beginner, Intermediate, Advanced).
+
+The complete manual is in [GUIDE.txt](GUIDE.txt). It is also installed next to Stillframe and available under **Help > Full Guide**. It covers every command, Stillscript and JavaScript from the beginning, assuming no prior experience.
+
+## Examples
+
+Stillscript:
+
+```
+# The kitchen
+fade in 1s
+Mia (sad, right): I don't like this house.
+sanity -= random(1, 3)
+if sanity < 3 and not has("Old Key")
+  Theo (angry): Pull yourself together.
+else
+  choice
+    - Open the door
+      give "Old Key"
+      transfer Basement 5 3 up
+    - Leave
+      exit
+```
+
+JavaScript:
+
+```js
+await sf.say("Hero:sad", "I don't like this house.");
+const pick = await sf.choice(["Open the door", "Leave"]);
+if (pick === 0) {
+  sf.switch("doorOpened", true);
+  await sf.transfer("Basement", 5, 3, "down");
+}
+
+// A health bar drawn every frame
+sf.on("drawUI", () => {
+  sf.ui.bar(16, 16, 160, 12, sf.var("hp"), 100);
+});
+```
+
+## Exported games
+
+```
+MyGame/
+  MyGame.exe
+  config.ini              resolution, fullscreen, volume, text speed
+  MadeWithStillframe.txt
+  MyGame_Data/
+    game.json             maps, events, scenes and settings
+    Assets/               images and audio
+    Scripts/
+    Runtime/
+  Saves/
+  Logs/
+```
+
+Every exported game opens with a short *Made with Stillframe* screen. You can add your own studio or publisher screens after it in Game Settings.
+
+## Reporting bugs
+
+Open an [issue](../../issues). Include the Stillframe version (in **Help > About Stillframe**), the steps to reproduce the bug, and any error shown in the **Output** panel.
+
+## License
+
+Stillframe is free to use, including for commercial games, and you own the games you make with it. The engine and editor are proprietary software: you may not redistribute, modify or reverse engineer them, or remove the *Made with Stillframe* screen from exported games. The full terms are in [LICENSE.txt](LICENSE.txt).
+
+Copyright © 2026 Stillframe. All rights reserved.
