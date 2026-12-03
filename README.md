@@ -4,14 +4,9 @@
 
 <p align="center">
   <a href="https://stillframeengine.pages.dev">Website</a> &nbsp;|&nbsp;
-  <a href="../../releases">Download</a> &nbsp;|&nbsp;
+  <a href="../../releases/latest">Download</a> &nbsp;|&nbsp;
   <a href="GUIDE.txt">Guide</a> &nbsp;|&nbsp;
   <a href="../../issues">Report a bug</a>
-</p>
-
-<p align="center">
-  <a href="../../releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstillframeengine.pages.dev%2Fapi%2Frelease&query=%24.tag&label=version&color=000000&labelColor=1b1b1b&style=flat-square" alt="Latest version"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-000000?labelColor=1b1b1b&style=flat-square" alt="Windows 10 | 11">
 </p>
 
 Stillframe is a 2D game engine and editor for story-driven games: exploration, dialogue, horror, mystery, visual novels and small RPGs. You build maps, place events and write dialogue in the editor, then export a standalone Windows game or a single HTML file.
@@ -25,11 +20,11 @@ Logic can be built three ways, and they can be mixed in one project: event comma
 
 ## Status
 
-Stillframe is in **alpha**. The current version is shown in the badge at the top and on the [Releases](../../releases) page. It is usable, but project files and the scripting API may still change between versions. Back up your projects before updating.
+Stillframe is in **alpha** (current version: 0.6.0-alpha). It is usable, but project files and the scripting API may still change between versions. Back up your projects before updating.
 
 ## Download
 
-The installer for the newest version is at the top of the [Releases](../../releases) page, and you can also get it from the [website](https://stillframeengine.pages.dev).
+The installer is on the [Releases](../../releases/latest) page, and you can also get it from the [website](https://stillframeengine.pages.dev).
 
 The installer is not code-signed yet, so Windows SmartScreen may warn you the first time you run it. Choose *More info*, then *Run anyway*.
 
@@ -44,7 +39,9 @@ The installer is not code-signed yet, so Windows SmartScreen may warn you the fi
 - Sprite sheet slicer: cut a sheet of UI elements, icons or tiles into separate images, automatically or on a grid, then adjust each slice by hand.
 - Collision painting, parallax backgrounds, map lighting, weather and screen filters.
 - Events with multiple pages, conditions and triggers (action button, touch, autorun, parallel).
-- Scene editor for title screens, cutscenes, menus and HUDs, built from images, text and buttons.
+- Scene editor for title screens, cutscenes, menus and HUDs, built from images, text, buttons, panels, bars, sliders, toggles and text fields. Multi-select, smart snapping with guides, align and distribute.
+- Detailed UI styling: hover and press transitions, gradients, per-state colours and images, icons, 9-slice panels, per-corner radius, tooltips and custom cursors.
+- Custom fonts: import TTF, OTF, WOFF or WOFF2 files and pick them from a font list. Exported games include them.
 - Database for characters, portraits, items, switches, variables and data tables.
 - Code editors with autocomplete, signatures and inline documentation.
 - Playtesting inside the editor, with pause, frame step, speed control and a live variable inspector.

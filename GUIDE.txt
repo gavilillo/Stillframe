@@ -1,6 +1,6 @@
 ===============================================================================
                          STILLFRAME  -  THE COMPLETE GUIDE
-                  From zero to your first finished game (v0.5 alpha)
+                  From zero to your first finished game (v0.6 alpha)
 ===============================================================================
 
 This guide assumes you know NOTHING about game making or programming.
@@ -18,7 +18,7 @@ CONTENTS
   PART 2   Installing and starting a project
   PART 3   Definitions (every word you will meet)
   PART 4   A tour of the editor
-  PART 5   Assets: images and sounds
+  PART 5   Assets: images, sounds and fonts
   PART 6   Maps, layers and collision
   PART 7   Events: everything that "happens"
   PART 8   All event commands, explained
@@ -195,12 +195,19 @@ Everything can be undone with Ctrl+Z and redone with Ctrl+Y.
 
 
 ===============================================================================
-PART 5 - ASSETS: IMAGES AND SOUNDS
+PART 5 - ASSETS: IMAGES, SOUNDS AND FONTS
 ===============================================================================
 
 5.1 Importing
   File > Import Assets (Ctrl+I), the Import button, or drag files onto the
   Assets panel. Images: PNG, JPG, WEBP, GIF. Audio: OGG, MP3, WAV, M4A...
+  Fonts: TTF, OTF, WOFF, WOFF2 (see 5.6).
+
+  Selecting several assets: Ctrl+click adds or removes one, Shift+click
+  selects a range, and dragging a box on empty space selects everything it
+  touches. The Explorer works the same way (start the box below the list or
+  to the right of a name). With several selected: Delete removes them all,
+  right-click sets their kind, and dragging them onto a scene places them all.
 
 5.2 Kinds
   Every asset has a KIND that tells the editor where it fits:
@@ -215,6 +222,8 @@ PART 5 - ASSETS: IMAGES AND SOUNDS
   one tile. Select the asset and set its Tile size, or tick "Whole image is
   one tile" for single textures. A single image of any size is scaled to the
   map's tile size.
+  High-resolution textures keep their detail when the map is zoomed in (up
+  to 4x the tile size); pixel-art tiles stay crisp.
   One map can use several tilesets and any number of single tiles: in the
   map palette click + and choose:
     Import tileset sheet ............. a grid of tiles
@@ -251,6 +260,19 @@ PART 5 - ASSETS: IMAGES AND SOUNDS
   Standing frame .... the column shown when not moving
   Animation speed ... frames per second (empty = follows walking speed)
   Draw offset X/Y ... move the picture away from its tile
+
+
+5.6 Fonts
+  Import a font file like any other asset. Its "Font family name" (in
+  Properties) is the name you pick in font fields; it starts as the file
+  name. Every font field has a list: your imported fonts, the fonts that
+  come with Windows, and generic ones (serif, sans-serif, monospace). You
+  can also type the name of any font installed on the computer, but only
+  imported fonts travel with the game, so use those for anything that
+  matters. Exported games include them (in Assets/Fonts for .exe builds).
+  For bold or light versions of a font, import each file and give them all
+  the same family name, then use the Weight property.
+  In scripts: ctx.font = "24px 'My Font'".
 
 
 ===============================================================================
@@ -446,16 +468,54 @@ PART 12 - SCENES
   HUDs, point-and-click rooms.
 
 12.2 The scene editor
-  Add Image / Text / Button / Rectangle. Drag to move, drag the corners to
-  resize, use the Properties panel for exact values: position, size,
-  rotation, opacity, blend mode, color, font, shadow, outline, animation
-  frames, hover image... Snap toggles a grid (size box next to it).
-  Keyboard: arrows nudge (Shift = 10 px), Delete removes, Ctrl+D duplicates,
-  Ctrl+C / Ctrl+V copy and paste, Ctrl+] / Ctrl+[ bring forward / send back.
+  Add Image / Text / Button / Rect, and from the UI menu Bar / Slider /
+  Toggle / Text Field (see 12.7). Drag to move, drag the corners to resize
+  (Shift on a corner keeps proportions), use the Properties panel for exact
+  values.
+
+  Selecting several objects: Ctrl+click, Shift+click, or drag a box on an
+  empty part of the stage. Ctrl+A selects all. Moving, nudging, deleting,
+  duplicating and copying work on the whole selection.
+
+  Snapping:
+    Magnet button .. smart snapping. Edges and centers snap to the screen
+                     edges and center and to other objects; a pink guide
+                     line shows what it snapped to.
+    Grid button .... snap to a grid (size box next to it). The grid is drawn
+                     on the stage and arrow keys move one grid step.
+    Hold Alt while dragging to move freely.
+
+  Align buttons (toolbar or right-click): left, centers, right, top,
+  middles, bottom. With one object selected they align it to the screen.
+  Distribute spaces 3 or more objects with equal gaps. Right-click > Match
+  Size copies the size of the object you right-clicked.
+
+  Keyboard: arrows nudge (Shift = 10 steps), Delete removes, Ctrl+D
+  duplicates, Ctrl+C / Ctrl+X / Ctrl+V copy, cut and paste, Ctrl+] / Ctrl+[
+  bring forward / send back.
+  Images dropped into a scene are placed at their real size. Right-click an
+  image for Fit Inside Screen or Reset to Image Size; its Properties show the
+  size of the image file next to the size it is shown at.
 
 12.3 Making things clickable
   Any object with ON CLICK (or ON HOVER) commands is clickable: buttons,
   invisible hotspots over an image, menu entries.
+
+  Hover & Press Effects (every object): transition time, scale, move,
+  rotate, opacity, glow. Interaction: mouse cursor, tooltip (with delay,
+  colors and font), sounds, and "Block clicks behind".
+  Buttons also have: gradient backgrounds, separate hover / pressed /
+  disabled colors, text colors and borders, images for each state, an icon
+  (left, right, above, below or icon only), a keyboard focus outline, and a
+  label that moves when pressed.
+  Text everywhere: font, weight, letter case, underline, strikethrough,
+  wrap on/off, shrink to fit, gradient text, shadow offset and blur,
+  outline, letter spacing, line height, text offset.
+  Corner radius takes one number or four (top-left top-right bottom-right
+  bottom-left), e.g. 12 12 0 0 for a tab.
+  9-slice borders: on images, panel images and button images. The corners
+  keep their size when the object is stretched, so one small frame image
+  can make panels of any size.
 
 12.4 Scene properties
   Background color/image/fit, music, ON START commands (run when shown),
@@ -468,6 +528,25 @@ PART 12 - SCENES
 12.6 Overlays (HUDs)
   "Show Scene Overlay" draws a scene over the map. Tick Modal to block the
   player (inventory screens). "Hide Scene Overlay" removes it.
+
+12.7 UI elements: bar, slider, toggle, text field
+  BAR ........ shows a variable as a filled bar: health, stamina, progress,
+               loading. Minimum / maximum (or "Maximum from variable", e.g.
+               MaxHP), fill direction, colors or images, a different color
+               when low, segments, animated changes, and text with the
+               format {value} / {max} or {percent}.
+  SLIDER ..... the player drags it to change a variable (volume,
+               brightness, difficulty). Step, horizontal or vertical, track /
+               fill / knob colors or images. Arrow keys move it when it is
+               selected with the keyboard. ON CHANGE runs after a change.
+  TOGGLE ..... checkbox, switch or radio button bound to a game switch.
+               Toggles with the same Radio group name turn each other off.
+               ON CHANGE runs after a click.
+  TEXT FIELD . the player types into a variable (a name, a code). Max
+               length, numbers only, hidden characters, placeholder. ON
+               ENTER, ON CHANGE, ON FOCUS and ON LEAVE run commands.
+  All of them read and write normal variables and switches, so events and
+  scripts see the values right away.
 
 
 ===============================================================================
