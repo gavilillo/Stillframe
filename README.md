@@ -47,14 +47,21 @@ The installer is not code-signed yet, so Windows SmartScreen may warn you the fi
 - Scene editor for title screens, cutscenes, menus and HUDs, built from images, text, buttons, panels, bars, sliders, toggles and text fields. Multi-select, smart snapping with guides, align and distribute.
 - Detailed UI styling: hover and press transitions, gradients, per-state colours and images, icons, 9-slice panels, per-corner radius, tooltips and custom cursors.
 - Custom fonts: import TTF, OTF, WOFF or WOFF2 files and pick them from a font list. Exported games include them.
+- Scene hierarchy: objects with children, frames with clipping, and list, grid, padding and aspect-ratio layouts.
+- Prefabs for events and scene objects: place copies, apply changes to all of them, or revert one.
+- Particle effects with a live preview, audio channels with pitch, pan and crossfades, autotiles and animated tiles.
+- Translations: add languages, translate every visible text in one table, import and export CSV.
+- Toolbox of opt-in ready-made pieces (player movement, pause menu, save screens, gamepad and touch controls, title screen, starter art). Save your own pieces as Toolbox assets and reuse them.
+- Find in Project (Ctrl+Shift+F) and Find Usages.
 - Database for characters, portraits, items, switches, variables and data tables.
 - Code editors with autocomplete, signatures and inline documentation.
 - Playtesting inside the editor, with pause, frame step, speed control and a live variable inspector.
+- Safe saving with automatic backups and unsaved-change recovery. Projects are folders, with assets stored as normal files.
 
 **Runtime**
-- Message windows with speaker names, portrait expressions, text codes, choices and text input.
-- Grid or free movement, 4 or 8 directions, click-to-move, configurable controls and key bindings.
-- Save slots, an options screen and a pause menu, all configurable or replaceable with your own.
+- Message windows with speaker names, portrait expressions, text codes, choices and text input, each with its own look settings.
+- No hidden built-in behaviour: player movement, the camera, the pause menu and the save screens are scripts in your project, added from the Toolbox, that you can change or replace.
+- Grid or free movement, 4 or 8 directions, click-to-move, and input actions that scripts can press, so any controller or touch scheme can be added.
 - All system text can be replaced, for translations or a different tone.
 - A JavaScript API (`sf`) with hooks, signals, an immediate-mode UI and access to game state.
 

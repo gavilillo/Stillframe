@@ -1,6 +1,6 @@
 ===============================================================================
                          STILLFRAME  -  THE COMPLETE GUIDE
-                  From zero to your first finished game (v0.6 alpha)
+                  From zero to your first finished game (v0.8 alpha)
 ===============================================================================
 
 This guide assumes you know NOTHING about game making or programming.
@@ -27,7 +27,7 @@ CONTENTS
   PART 11  Items
   PART 12  Scenes: title screens, cutscenes, menus, HUDs
   PART 13  The Database: switches, variables, data tables
-  PART 14  Game Settings, group by group
+  PART 14  Game Settings, group by group (14.1 Languages)
   PART 15  Stillscript from zero (the simple language)
   PART 16  JavaScript from zero (the full language)
   PART 17  Testing and debugging
@@ -74,21 +74,63 @@ PART 2 - INSTALLING AND STARTING A PROJECT
   2. Type a name. Choose a TEMPLATE:
        Starter - a small house, a garden, two characters, a title screen,
                  a few events. Best for learning.
-       Blank   - one empty map and nothing else.
+       Blank   - completely empty: no maps, no art, and no player controls.
+                 Nothing moves until you add it (see 4.1, the Toolbox).
   3. Click Create. In the desktop app a folder is made in
      Documents\Stillframe Projects\<Name>\  with your project file
-     (<Name>.sfproj) and a Builds\ folder for exported games.
+     (<Name>.sfproj), an Assets\ folder and a Builds\ folder for exported
+     games.
   4. Press F5 to play it right away.
+
+  With a project open, the Start Page shows NEXT STEPS: what a playable
+  game still needs (art, a map, where the game starts, a player character,
+  a movement script, an event, a playtest). Each row is checked from your
+  project as you work; click an unfinished row to go where you do it. It
+  never adds anything by itself. A Blank project starts with all seven
+  open; the Starter template has them all done.
 
 2.3 Saving
   Ctrl+S saves. The title bar shows * when there are unsaved changes.
-  Stillframe also keeps an automatic backup; if the program closes
-  unexpectedly, the Start Page offers to recover it.
+
+  The project folder:
+    <Name>.sfproj ... maps, scenes, events, scripts, settings (small)
+    Assets\ ......... your images, sounds and fonts, one file each
+    Backups\ ........ older versions of the .sfproj (see below)
+    Builds\ ......... exported games
+  Saving only writes assets you added or changed, so even a project with
+  hundreds of MB of music saves in about a second. Stillframe manages the
+  Assets folder: add, replace and delete assets in the Assets panel, not
+  in Windows Explorer. To move or share a project, copy the whole folder.
+  File > Export Project Copy makes one self-contained .sfproj with every
+  asset inside (for the browser version, or to send as a single file).
+  Projects from older versions keep their assets inside the .sfproj; the
+  first save moves them into the Assets folder.
+
+  Your work is protected in three ways:
+  - Safe saving. The new file is written completely first and only then
+    replaces the old one, so a crash or a full disk during a save can't
+    damage the project. If a save fails, a message says why, your work
+    stays open and the old file is unchanged.
+  - Backups. Each save also copies the previous version into a Backups
+    folder next to the project file (at most one copy every 5 minutes,
+    the newest 8 are kept). To go back to one, open it with File > Open
+    and use Save As. If a project file is ever damaged, opening it offers
+    the newest backup.
+  - Unsaved changes. A few seconds after each change, Stillframe keeps a
+    copy of your unsaved work. If the editor closes without saving or
+    crashes, opening the project again offers to restore those changes,
+    and the Start Page lists them under Recover Unsaved Changes.
+
+  When an older or damaged project is opened, Stillframe repairs what it
+  can (broken map layers, events outside the map, missing pages...) and
+  lists every repair in the Output panel. Save to keep the repairs.
 
 2.4 Running in a browser instead
   Developers can run "npm run serve" in the source folder and open
   http://localhost:5173 . Projects are then saved as .sfproj files wherever
-  you choose.
+  you choose, with every asset inside the one file. The browser can't open
+  a desktop project folder directly: in the desktop app use File > Export
+  Project Copy, then open that copy in the browser.
 
 
 ===============================================================================
@@ -187,11 +229,223 @@ Like Unity or Unreal, the window is split into PANELS:
                      at the top of the Explorer (or "Settings") to see GAME
                      SETTINGS.
   BOTTOM PANEL ..... Assets (all your images and sounds), Output (messages,
-                     errors, sf.log), Live Game (watch and change the running
-                     game).
+                     errors, sf.log), Toolbox (ready-made pieces, see 4.1),
+                     Find (search the whole project, see 4.4), Live Game
+                     (watch and change the running game).
   STATUS BAR ....... What is under the mouse, play state, save state, version.
 
 Everything can be undone with Ctrl+Z and redone with Ctrl+Y.
+
+4.1 The Toolbox
+  Stillframe does not decide how your game is controlled or what its
+  menus are. Walking, the camera following the player, the pause menu and
+  the save / load screens are small scripts in your project, not hidden
+  engine features, so you can read, change, replace or delete them. A game
+  without them simply has none (see 4.6). Messages and choices are built
+  in, and you style them in Game Settings like any UI element.
+
+  The Toolbox tab (bottom panel, or Insert > From the Toolbox) holds
+  ready-made pieces you can take if you want them. Double-click one (or
+  select it and press "Add to Project"):
+    Basic Player Movement & Camera  walking (arrows / WASD), running,
+                                    8 directions, click to move, talking to
+                                    events with the action button, camera
+                                    follow. It asks which character is the
+                                    player.
+    Pause Menu Key ................ cancel / right click opens the menu.
+    Save & Load Screens ........... the file lists for saving and loading
+                                    (asks how many save files).
+    Pause Menu .................... Items, Save, Load, Options, Quit to
+                                    Title and your "Show in pause menu"
+                                    common events (asks which entries,
+                                    where, and what Options offers).
+    Gamepad Controls .............. d-pad / left stick move, A confirms,
+                                    B cancels, X runs, Start = menu.
+    Touch Controls ................ on-screen d-pad and A / B buttons for
+                                    phones and tablets.
+    Starter Tileset ............... 40 tiles, optionally with a new map.
+    Starter Characters ............ 3 characters, sprites and portraits.
+    Starter Sounds ................ 5 menu / effect sounds.
+    Simple Title Screen ........... New Game, Continue, Quit (offers to add
+                                    the Save & Load Screens for Continue).
+  What you add becomes normal project content (scripts, assets, scenes,
+  characters). Ctrl+Z removes it again. Adding something twice asks first.
+
+  The Starter Demo template already includes the movement, camera,
+  pause-key, pause menu and save / load scripts. Projects
+  made with older versions get the ones they are missing added
+  automatically when opened, set up like their Game Settings had them
+  (menu entries, order, labels, position, options, number of save files),
+  so they play the same as before. Output says what was added.
+
+  Switching who the player controls is a script call:
+    sf.control("Boat")     the "Boat" event now walks with the keys
+    sf.control("player")   back to the player
+  Movement scripts work on sf.controlled, the character in control.
+
+  Gamepads, touch screens and anything else feed the same actions the
+  keyboard does ("ok", "cancel", "up", "run", ...). A script can hold an
+  action down for as long as it likes, from its own "source":
+    sf.input.set("left", true, "pad")   held until set to false
+    sf.input.tap("ok")                  one press, released next frame
+    sf.input.releaseAll("pad")          lets go of everything "pad" holds
+  An action stays down while any source (keyboard, "pad", "touch", ...)
+  holds it, so two devices never cancel each other. Read raw controllers
+  with sf.input.gamepads(), and do it in sf.on("input", fn), which runs
+  at the very start of each frame, before anything reads input. The
+  Gamepad and Touch items above are plain scripts built this way: open
+  them to see how, or to remap buttons.
+
+4.2 Your own Toolbox assets (sharing what you made)
+  Anything you build can become a Toolbox asset that other people add to
+  their games with one double-click.
+  Exporting: select it, right-click > Export as a Toolbox Asset. This
+  works on scene objects (a frame takes everything inside it), and in the
+  Explorer and Assets panel on maps, scenes, scripts, common events,
+  characters, items, images, sounds and fonts (select several first to
+  pack them together). Whatever they use comes along on its own: the
+  images of a button, the common event a scene calls, the tileset of a map.
+  Give it a name, your name, a category and a description, then Save
+  File. You get one .sfasset file: post it on a forum, Reddit, Discord or
+  your own website.
+  Importing: Toolbox tab > Import Asset..., pick the .sfasset file. Check
+  the name, category and description, then choose:
+    Store asset for all projects  on: it stays in your Toolbox for every
+                                  project on this computer. Off: it is kept
+                                  inside the open project only (it travels
+                                  with the project file).
+    Also add it to this project now
+  Your assets show under the category "My Assets" (and their own
+  category). Double-click adds a fresh copy: everything gets new ids and
+  unique names, so it never overwrites what you have. Scene objects go into
+  the scene that is open, or into a new scene. Right-click a card to save
+  it as a file again, move it between "all projects" and "this project",
+  or remove it from the Toolbox (what you already added stays).
+  Safety: an asset with scripts contains code that runs in your game.
+  Stillframe tells you before adding one; only use assets from people you
+  trust, and read the scripts (Explorer > Scripts) after adding.
+
+4.3 Prefabs (one thing, many copies)
+  A prefab is something you built once and want in many places: a sign, a
+  chest, a guard, a shop card, a health bar. Copies stay linked to it.
+  Making one: right-click an event on a map, or an object in a scene (it
+  takes everything inside it), > Save as Prefab. It appears in the
+  Explorer under Prefabs, and what you right-clicked becomes its first
+  copy.
+  Placing copies: right-click a tile > Place Prefab, or right-click a
+  scene > Insert Prefab (Insert Prefab Inside on a frame puts it in the
+  frame). In the Hierarchy, copies show a small cube.
+  Changing it: edit any copy as usual, then right-click it > Prefab >
+    Apply Changes to Prefab .... the prefab and every other copy get your
+                                 changes. Each copy keeps its own position,
+                                 name and parent.
+    Revert to Prefab ........... throw away this copy's changes.
+    Break Prefab Link .......... make it a normal, unlinked copy.
+  Nothing updates by itself, so a copy you changed on purpose stays as it
+  is until you apply or revert. Select the prefab in the Explorer to see
+  where its copies are (Find Copies). Deleting a prefab leaves its copies
+  in place as normal events / objects. Ctrl+Z undoes all of it.
+
+  Scripts can place copies while the game runs:
+    const c = sf.spawn("Sign", 5, 3);        an event prefab on this map
+    sf.despawn(c)                            removes it again
+    sf.spawnObject("Shop Card", { x: 40, y: 80, parent: "Panel" })
+    sf.removeObject("Shop Card #2")          removes it and what is inside
+  Each copy gets a unique name ("Sign #3") unless you pass one. Spawned
+  copies last until the player leaves the map or scene and are not stored
+  in save files; spawn them again in sf.on("mapEnter") if they must stay.
+
+4.4 Finding things (Find in Project, Find Usages)
+  Ctrl+Shift+F (Edit > Find in Project) opens the Find tab. It searches
+  names, message text, every event command, scene object text, script
+  lines, data table rows, asset names and Game Settings as you type.
+  "Aa" matches upper / lower case exactly; "Whole word" skips words that
+  only contain your text. Click a result (or use the arrow keys and
+  Enter) to jump there: the event editor opens on the right page, scripts
+  scroll to the line, scene objects get selected.
+  Find Usages lists every place that uses something: right-click a map,
+  scene, character, item, common event, asset or prefab in the Explorer
+  (or an asset card) > Find Usages, or click the number in the "Used"
+  column of the Database for switches and variables. Scripts count when
+  they name it in quotes, like sf.var("gold"); names built in code, like
+  sf.var("gold" + n), can't be found.
+
+4.5 Particle effects (sparkles, smoke, fire, dust...)
+  A PARTICLE EFFECT is many small dots, squares, streaks or images that
+  are born, fly, fade and shrink. Insert > Particle Effect (or right-click
+  the Particle Effects folder) asks for a name and a starting point:
+  Blank, Sparkle, Smoke, Fire, Dust Puff, Magic Swirl, Sparks, Falling Bits
+  or Confetti. They are only starting points: every setting is yours.
+  Opening the effect shows a live PREVIEW. Restart starts it from nothing,
+  Burst throws one burst now (clicking the preview does too), Zoom and
+  Background help you see small or pale effects, Follow mouse moves the
+  emitter so you can see trails. Edit the settings in Properties; the
+  preview changes as you type.
+    Effect ......... continuous (rate per second, optional stop time) or
+                     one burst (then it ends by itself), max alive
+    Emitter shape .. point, circle, ring, rectangle, horizontal line; "stay
+                     behind" leaves trails, "move with it" keeps them around
+                     a moving emitter
+    Motion ......... life, speed, direction (0 right, 90 down, -90 up),
+                     spread, gravity X/Y, air drag, spin
+    Look ........... soft dot, square, streak or your own image, size /
+                     color / opacity at birth and at death, additive glow
+  Ways to play one:
+    - The command Play Particle Effect (Screen group): on a character
+      (it follows), at a map tile, or on the screen. Give it a name to stop
+      it later with Stop Particle Effects; tick "Wait until it ends" for
+      bursts. Effects on the map stop when the map changes, and an effect
+      that follows an event stops when that event is erased.
+    - A Particles object in a scene (UI > Particles in the scene editor):
+      plays at the middle of its box while the scene is shown. "Spread over
+      the whole box" makes particles appear anywhere inside the box.
+      Untick Playing (or object.playing = false in a script) to pause it.
+    - Stillscript: particles Fire / particles Fire at Mia / particles Dust
+      at 4 7 wait / particles Sparks screen 100 50 / particles stop name.
+    - JavaScript: sf.particles.play("Fire", { at: event }) (PART 16.4).
+
+4.6 Menus and save screens are scripts; messages are yours to style
+  The pause menu (with its Items and Options screens) and the save / load
+  screens are not part of the engine. Open Menu Screen, Open Save / Load
+  Menu, sf.openMenu() and the Pause Menu Key script call whatever script
+  registered itself with sf.handle. The Toolbox has ready ones (Pause Menu,
+  Save & Load Screens); the Starter Demo already has both. Without them
+  those commands show nothing, and Output says exactly what to add (for
+  example: "The save screen is not in this project: add Toolbox > Save &
+  Load Screens, or write your own with sf.handle("save", ...)"). Build >
+  Check Project for Problems warns before you play, and Game Settings >
+  Pause Menu has a button that adds them.
+
+  The Pause Menu script starts with plain settings (ENTRIES, LABELS, X, Y,
+  WIDTH, CONFIRM_QUIT, OPTIONS, TEXT_SPEEDS) you can edit, or add it again
+  from the Toolbox (Replace It) to pick them in a form.
+
+  Show Text and Show Choices are built in. Style them in Game Settings:
+  Windows (all) is the look every window starts from; Message Window,
+  Name Box and Choices can each have their own background color or image
+  (9-slice), corner radius, opacity, border and text color. Scripts can
+  change any of it while playing (sf.settings.msgColor = "#203"), and
+  sf.ui.window(x, y, w, h, { color, image, radius, border, opacity }) or
+  sf.ui.list(items, { kind: "choice", style: {...} }) draw your own
+  windows the same way. Two messages asked for at the same time are shown
+  one after the other.
+
+  Writing your own screens: one function per job, returning (or
+  resolving) when the player is done.
+    sf.handle("menu", async () => { ... });          // pause menu
+    sf.handle("items", async () => itemIdOrNull);    // the caller uses it
+    sf.handle("options", async () => { ... });
+    sf.handle("save", async () => trueIfSaved);      // sf.save(slot)
+    sf.handle("load", async () => trueIfLoaded);     // sf.load(slot)
+  To replace the built-in message or choice window completely:
+    sf.handle("message", async (m) => { ... });      // m.text m.plain m.name
+    sf.handle("choice", async (options, cancel) => index);
+  Pieces they can use: sf.ui.list, sf.ui.textBox, sf.ui.choices,
+  sf.saveInfo(slot), sf.item.list(), sf.item.use(item), sf.options,
+  sf.audio.musicVolume / soundVolume, sf.languages(), sf.text(key).
+  Only one script handles each job; if two do, the last one loaded wins
+  and Output says so. While one of these screens is open the player can't
+  move.
 
 
 ===============================================================================
@@ -274,6 +528,31 @@ PART 5 - ASSETS: IMAGES, SOUNDS AND FONTS
   the same family name, then use the Weight property.
   In scripts: ctx.font = "24px 'My Font'".
 
+5.7 Music, ambient sound and sound effects
+  Three kinds of sound play at once:
+    MUSIC (BGM) ..... one looping song. A map or scene can start it, keep
+                      what is playing, or stop it.
+    AMBIENT (BGS) ... one looping background sound next to the music: rain,
+                      wind, a crowd, a humming fridge. Maps and scenes have
+                      their own Ambient sound + volume (and "Stop ambient").
+    SOUND (SE) ...... short one-shot sounds: doors, steps, clicks.
+  Every one of them takes:
+    Volume ... 0 to 1 (more than 1 makes it louder than the file)
+    Pitch .... 1 = normal, 2 = twice as fast and higher, 0.5 = slow and low
+    Pan ...... -1 = left speaker only, 0 = middle, 1 = right
+    Fade ..... music and ambient fade in (and the old song crosses into the
+               new one) over this many milliseconds
+  Commands: Play Music, Stop Music, Play Ambient Sound, Stop Ambient Sound,
+  Play Sound. Stillscript: music Theme 0.8 fade=2s pitch=0.9 / ambient Rain
+  0.5 / ambient stop 1s / sound Door pan=-0.5. Save files remember what was
+  playing (song, ambient, volume, pitch, pan) and resume it when loaded.
+  The player's Options menu volumes (music, sounds) scale everything.
+  Scripts can play as many named CHANNELS as they want (a radio, a heartbeat,
+  a second ambient layer): sf.audio.play("radio", "Old Song", { volume: 0.5,
+  pan: 0.8 }), sf.audio.set("radio", { pitch: 0.7 }, 3000) slides it over 3
+  seconds, sf.audio.stop("radio", 1000) fades it out. "bgm" and "bgs" are the
+  music and ambient channels.
+
 
 ===============================================================================
 PART 6 - MAPS, LAYERS AND COLLISION
@@ -310,7 +589,8 @@ PART 6 - MAPS, LAYERS AND COLLISION
 
 6.5 Map properties (select the map, or "Properties")
   Name / display name, size, tileset, background color
-  Music (or keep playing / stop), volume
+  Music (or keep playing / stop), volume, fade-in and pitch; ambient sound
+  (rain, wind...) + volume, or stop the ambient sound (PART 5.7)
   Parallax image + speed, overlay image (light/shadow) + opacity + blend
   Screen tint, Lighting (darkness, player light radius, flicker, color),
   Weather (rain, storm, snow, fog, dust, embers, leaves), camera zoom and
@@ -320,6 +600,33 @@ PART 6 - MAPS, LAYERS AND COLLISION
   Game Settings > Start: Start map, X, Y, facing. You can also drag the green
   START square in the map editor (Select tool or Events mode).
 
+6.7 Autotiles and animated tiles
+  An AUTOTILE is one tile you paint that draws itself differently depending
+  on its neighbours: water gets shores, paths get edges and corners, walls
+  join up. An ANIMATED TILE changes picture over time (water, torches,
+  flowers). Both are rules on the TILESET, so every map using it gets them.
+  To set one: in the map editor's tile palette, Shift+right-click the tile
+  (or click the play button above the palette, then click the tile). The
+  Tile Rules window asks:
+    Autotile ....... No, or the layout of the pieces in your tileset image:
+      2 x 3 block (corners): starting at this tile, 2 tiles wide, 3 high.
+        Top-left = the picture shown in the palette, top-right = the four
+        inside corners, the 2 x 2 below = a patch with outside corners,
+        edges and middle. Each tile is cut into quarters and put together.
+      4 x 4 block (sides): 16 tiles from this one, one for every mix of
+        neighbours. Piece number = up x1 + right x2 + down x4 + left x8
+        (count 1 for each side that touches the same autotile), counted left
+        to right, top to bottom.
+    Map edges count as the same tile .. on: no border at the map edge.
+    Animation frames .. 1 = still. The frames are the next tiles (or whole
+        autotile blocks) to the right. Time per frame in ms, ping-pong.
+  If the block does not fit in the image, the window says so. Rules show as
+  badges in the palette ("A" = autotile, "|>3" = 3 frames). Paint the rule's
+  tile; the map stores just that tile, so erasing or sf.map.setTile next to
+  it updates the edges by themselves. The editor shows the first animation
+  frame; the game plays them. Other pieces of the block can still be
+  painted one by one when you want a specific piece.
+
 
 ===============================================================================
 PART 7 - EVENTS
@@ -328,6 +635,8 @@ PART 7 - EVENTS
 7.1 Creating
   Events mode (N), double-click an empty tile. Double-click an event to edit
   it. Right-click a tile for quick options (Quick Door, Quick Message).
+  If you press Cancel in the editor of an event you just made this way,
+  the new event is taken away again (Apply first if you want to keep it).
 
 7.2 The event editor
   Name, and PAGES (tabs). Each page has:
@@ -405,15 +714,16 @@ SCREEN
   Show / Move / Erase Picture, Clear All Pictures, Fade Out / In, Tint,
   Flash, Shake, Weather, Lighting / Darkness, Screen Filter (grayscale,
   sepia, invert, blur, hue, saturate, contrast, brightness, custom CSS),
-  Vignette.
+  Vignette, Play Particle Effect, Stop Particle Effects (PART 4.5).
 
 AUDIO
-  Play Music, Stop Music, Play Sound.
+  Play Music, Stop Music, Play Ambient Sound, Stop Ambient Sound, Play Sound
+  (all with volume, pitch and pan; music and ambient also fade).
 
 SYSTEM
   Open Save Menu, Open Load Menu, Start New Game, Return to Title, Game Over,
-  Quit Game, Countdown Timer, Open Menu Screen, Plugin Command (a command you
-  created with sf.defineCommand), Script (JavaScript).
+  Quit Game, Countdown Timer, Open Menu Screen, Change Language, Plugin
+  Command (a command you created with sf.defineCommand), Script (JavaScript).
 
 8.1 Move route words (Move Route command, "move" in Stillscript)
   up 3, down, left 2, right, forward, backward, random, toward player,
@@ -468,8 +778,8 @@ PART 12 - SCENES
   HUDs, point-and-click rooms.
 
 12.2 The scene editor
-  Add Image / Text / Button / Rect, and from the UI menu Bar / Slider /
-  Toggle / Text Field (see 12.7). Drag to move, drag the corners to resize
+  Add Image / Text / Button / Rect / Frame, and from the UI menu Bar /
+  Slider / Toggle / Text Field (see 12.7) and the layout objects (12.8). Drag to move, drag the corners to resize
   (Shift on a corner keeps proportions), use the Properties panel for exact
   values.
 
@@ -500,6 +810,10 @@ PART 12 - SCENES
 12.3 Making things clickable
   Any object with ON CLICK (or ON HOVER) commands is clickable: buttons,
   invisible hotspots over an image, menu entries.
+  Keyboard and gamepad players move between buttons with the arrow keys.
+  If they press OK (Enter / Z / Space) before choosing, the cursor first
+  appears on the first button (top of the list in the Hierarchy) and the
+  next OK presses it, so nobody starts a New Game by accident.
 
   Hover & Press Effects (every object): transition time, scale, move,
   rotate, opacity, glow. Interaction: mouse cursor, tooltip (with delay,
@@ -518,7 +832,7 @@ PART 12 - SCENES
   can make panels of any size.
 
 12.4 Scene properties
-  Background color/image/fit, music, ON START commands (run when shown),
+  Background color/image/fit, music and ambient sound, ON START commands (run when shown),
   ON CANCEL (Esc pressed), Overlay/HUD mode, Custom Properties.
 
 12.5 Title screen
@@ -547,6 +861,45 @@ PART 12 - SCENES
                ENTER, ON CHANGE, ON FOCUS and ON LEAVE run commands.
   All of them read and write normal variables and switches, so events and
   scripts see the values right away.
+
+12.8 Parents, children and layouts (the Hierarchy)
+  Any object can hold other objects, like folders. A child is drawn on top
+  of its parent, its X and Y count from the parent's top-left corner, and it
+  moves, hides and fades with the parent.
+  FRAME ...... an empty box made for holding things (a window, a menu, a
+               HUD corner). Tick Clip children to cut off whatever goes past
+               its edges. With a frame selected, the Add buttons put the new
+               object inside it.
+  Putting things inside: in the Hierarchy, drag a row onto another object
+  (the middle of the row). Drag to the top or bottom edge of a row to
+  reorder instead, or onto the scene name to take it out of every parent.
+  Objects keep their place on the stage when you move them around. Right-
+  click an object > Insert Child to add something straight into it, or Take
+  Out of its parent. The small arrow folds a parent open or closed.
+  Lower in the list draws in front.
+  Size from the parent: Width % / Height % of parent (Properties >
+  Transform) make an object follow its parent's size, e.g. 100 = as wide as
+  it. Empty = fixed pixels.
+
+  Layout objects are inserted as children too (UI menu > Layout, or right-
+  click > Insert Child). They draw nothing; they arrange or limit the objects
+  around them. Turn one off with its eye button.
+  LIST LAYOUT .... lines up its siblings (the other children of the same
+                   parent) in a column or a row: gap, alignment across (left,
+                   center, right, stretch to fill), placement along the list
+                   (start, center, end, spread out).
+  GRID LAYOUT .... places its siblings in equal cells: cell size, gaps,
+                   number of columns (0 = as many as fit), row alignment.
+                   Good for inventories and level select screens.
+  PADDING ........ keeps its siblings away from the parent's edges.
+  ASPECT RATIO ... keeps its parent's width and height in proportion.
+  SIZE LIMIT ..... keeps its parent between a minimum and maximum size.
+  Objects placed by a list or grid ignore their own X and Y; they come in
+  the order of Layout Order (smaller first), then the Hierarchy order. A
+  green outline on the stage shows which objects a layout controls.
+  Scripts: sf.object("Coin").parent = "Inventory" moves an object into
+  another one while the game runs; sf.children("Inventory") lists what is
+  inside; sf.objectBox("Coin") tells where it really is on screen.
 
 
 ===============================================================================
@@ -580,26 +933,65 @@ Click "Settings" in the toolbar (or the project name in the Explorer).
                     size = retro scaled)
   Start ........... title scene, start map / position / facing, party,
                     followers, game over scene
-  Player .......... walk speed, running, save slots, grid or free movement,
-                    8 directions, click to move, camera smoothing
+  Player .......... walk speed, running, grid or free movement,
+                    8 directions, click to move, camera smoothing. These
+                    are starting values that movement scripts read
+                    (sf.movement()); without such a script nothing moves.
   Controls ........ built-in keys on/off, your own key bindings
                     ("KeyJ=ok, KeyE=none"), mouse in menus, right click =
                     cancel, fullscreen keys, key repeat timing
   Splash Screens .. "Made with Stillframe" (always) + your own logo / text /
                     scene screens, in any order
-  Pause Menu ...... on/off, custom menu (a common event), which entries,
-                    order, labels, heading, position, width, quit confirmation
-  Options Screen .. which entries, text speed steps, volume step
-  Message Window .. font, size, speed, lines, portrait height, width, lift,
-                    padding, corners, border, window skin image (9-slice),
-                    colors, name box position, "continue" marker, text blip
-                    frequency and volume
-  Choices ......... where the choice window appears, fixed X/Y, width
+  Pause Menu ...... allowed on/off, or a common event to run instead. The
+                    menu itself is a script (Toolbox > Pause Menu); its
+                    entries, order, position and Options screen are set at
+                    the top of that script. A button adds it if missing.
+  Windows (all) ... game font and size, and the look every window starts
+                    from: color, border, corner radius, skin image (9-slice),
+                    text and cursor colors
+  Message Window .. speed, lines, portrait height, width, lift, padding and
+                    its own look (empty fields = same as all windows):
+                    background color or image, corner radius, opacity,
+                    border, text color; "continue" marker, text blips
+  Name Box ........ position and its own look (same fields)
+  Choices ......... where the choice window appears, width, padding and its
+                    own look (same fields plus cursor color)
   Notifications, Timer & Game Over ... positions, durations, colors
   Transitions ..... fade times and color
-  System Text ..... every built-in word (translate your game here)
+  Languages ....... the languages of the game (see 14.1), start in the
+                    player's language
+  System Text ..... every built-in word (rename them; translations go in
+                    Translations, 14.1)
   System Sounds ... cursor, confirm, cancel, text blip
   Export .......... "Click to start" screen, browser icon, export buttons
+
+14.1 Languages and translations
+  1. Game Settings > Languages > Add Language. The first one is the
+     language you write the game in (code "en", name "English"). Add one
+     row per translation: a code (es, de, pt-BR...) and the name players
+     see, written in that language (Español, Deutsch...).
+  2. Explorer > Translations opens a table of every text players can see:
+     dialogue and names, choices, notifications, input prompts, scene text
+     and buttons, item names and descriptions, character names, Stillscript
+     files, the pause menu and System Text words, and text your scripts
+     mark with sf.t("...").
+     Type the translation next to each one (Ctrl+Enter = next). Show: Not
+     translated finds what is left; the counter shows the progress.
+  3. Export CSV saves it all as a spreadsheet for translators (column
+     "source" + one column per language code). Import CSV reads it back:
+     empty cells clear a translation, unknown columns are ignored and
+     listed. Undo works.
+  Nothing in your events changes: the game swaps each text when it shows
+  it; a text with no translation shows the original (including System
+  Text words such as "Got {item}" or "Click or press any key to start":
+  translate those in the same table). If you change an
+  original text, its old translation no longer matches: Show: No longer in
+  the game lists those (copy them over, then Remove Unused).
+  Players: with "Start in the player's language" the game picks the
+  system language when it has it; Options gets a Language row when there
+  are two or more; the choice is remembered. Events: the Change Language
+  command. Stillscript: language es. Scripts: sf.language = "es",
+  sf.languages(), sf.t("Hello {name}", { name: n }), sf.on("language", fn).
 
 
 ===============================================================================
@@ -699,6 +1091,10 @@ PART 15 - STILLSCRIPT FROM ZERO
   scene "Title Screen" / overlay show HUD /
   object Logo opacity=0 time=0.5s / return to map .. scenes
   music Theme 0.8 / music stop 1s / sound Door ..... audio
+  ambient Rain 0.5 / ambient stop 1s  pitch= pan= fade= on any of them
+  particles Fire [at Mia | at 4 7 | screen x y] name= time= below wait /
+  particles stop [name] [now] .......................... particle effects
+  language es .......................................... switch language
   timer start 60 call=TooLate ...................... countdown
   input playerName "Your name?" max=12 ............. typed text
   save / load / menu / open options / title /
@@ -774,24 +1170,48 @@ game starts, and in the "Script" event command.
                tile number = tileset slot x 100000 + index (main tileset = 0)
   Characters . sf.player.x / .y / .dir / .z / .move(route) / .setPos
                sf.event("Bob").move("toward player") / .z / .solid / .props
+               sf.spawn(prefab, x, y[, name]) sf.despawn(event) sf.prefabs()
+  Control .... sf.controlled (who the movement scripts move)
+               sf.control("player" | event name)  sf.canMove()
+               .walk(dir) .interact() .pathTo(x, y) .stopPath() .speedMul
+               sf.input.dir4() / dir8() / pressed("ok") / consume("ok")
+               sf.input.clicked / mouseTile()  sf.movement()  sf.pauseMenu()
   Screen ..... sf.fadeOut sf.fadeIn sf.tint sf.flash sf.shake sf.picture.*
                sf.weather sf.lighting sf.addLight sf.filter sf.vignette
   Scenes ..... sf.scene(name) sf.object(name) sf.overlay.show / hide
+               sf.children(name) sf.objectBox(name)  (object.parent = name)
+               sf.spawnObject(prefab, {x, y, parent, name}) sf.removeObject(name)
                sf.tween(object, {opacity: 1}, 800)
-  Camera ..... sf.camera.follow / moveTo / zoom
-  Audio ...... sf.bgm sf.stopBgm sf.se
+  Camera ..... sf.camera.follow("controlled") keeps following on every map;
+               sf.camera.focus / release (temporary), moveTo, zoom
+  Audio ...... sf.bgm(asset, volume, {fade, pitch, pan}) sf.stopBgm sf.se(asset, volume, {pitch, pan})
+               sf.bgs sf.stopBgs  sf.audio.play(channel, asset, o) .stop .stopAll .set(channel, o, ms)
+               .get .channels .musicVolume .soundVolume
+  Language ... sf.language (get / set "es")  sf.languages()  sf.t(text, vars)
+               sf.text(key) = a System Text word in the current language
+  Particles .. sf.particles.play(effect, {at, tileX, tileY, x, y, screen, below, duration, name})
+               returns a handle: .stop() .burst(n) .follow(target) .done() .count
+               sf.particles.stop(name, now) .stopAll(now) .list() .get(name) .effects()
   Flow ....... sf.wait(ms) sf.run(commonEvent) sf.story(stillscriptText)
                sf.story.call(section) sf.cmd({type: ...})
-  Hooks ...... sf.on("update"|"draw"|"drawUI"|"drawWorld"|"step"|"mapEnter"|
+  Hooks ...... sf.on("input"|"update"|"control"|"draw"|"drawUI"|"drawWorld"|"step"|"mapEnter"|
                "sceneEnter"|"newGame"|"save"|"load"|"message"|"choice"|
-               "timerEnd"|"splashDone"|"click", fn)
+               "timerEnd"|"splashDone"|"click"|"language", fn)
   Signals .... sf.emit("name", ...) sf.on / sf.once / sf.off / sf.waitFor
   Data ....... sf.data("Table"[, key[, column]]) sf.props(kind, name)
   Drawing UI . sf.ui.button text bar rect image window list toScreen toTile
+               sf.ui.textBox(m) choices(options, cancel) closeTextBox() sound(kind)
+  Windows .... sf.handle("message"|"choice"|"menu"|"items"|"options"|"save"|
+               "load"|"closeMessage", fn)  sf.handles(name)  (see 4.6)
   Settings ... sf.settings.anything (live)  sf.text(key, value)
   Input ...... sf.input.isDown("ok") pressed key keyPressed bind unbind
+               sf.input.press / release / set(action, down, source)
+               sf.input.tap(action) releaseAll(source) actions gamepads()
   Engine ..... sf.time.fps / scale / paused   sf.defineCommand(name, fn)
-  Save ....... sf.save(slot) sf.load(slot) sf.saveMenu() sf.loadMenu()
+  Save ....... sf.save(slot) sf.load(slot) sf.saveInfo(slot) sf.saveMenu()
+               sf.loadMenu()
+  Menus ...... sf.openMenu() sf.itemsMenu() sf.optionsMenu() sf.pauseMenu()
+               sf.item.list() sf.item.use(item) sf.options.textSpeed
   Debug ...... sf.log sf.warn sf.error  (shown in Output)
 
 16.5 A complete small example: a sanity bar
@@ -837,6 +1257,11 @@ PART 18 - EXPORTING YOUR GAME
   logging, dev tools), README.txt, MadeWithStillframe.txt, <Game>_Data\
   (game.json, Assets, Scripts, Runtime) and, optionally, a .zip to share.
   Players just unzip and run the .exe. Rebuilding keeps their Saves folder.
+  Save files (Saves\slotN.sav) are written safely: the game writes a new
+  file, checks it, then swaps it in, and keeps the previous save as
+  slotN.sav.bak. If a save file is ever damaged (power cut, full disk),
+  the game loads the .bak instead. If another program locks the file, the
+  save fails with a message and the old save stays as it was.
 
 18.3 Splash screens in exports
   "Made with Stillframe" is always shown first. Your own screens follow
@@ -948,6 +1373,29 @@ LESSON 10 - Share it
 PART 20 - PROBLEMS AND SOLUTIONS
 ===============================================================================
 
+"The player doesn't move" / "the camera doesn't follow the player"
+   Movement and camera are scripts. Check Scripts for "Player Movement" and
+   "Camera Follow" (enabled), or add "Basic Player Movement & Camera" from
+   the Toolbox.
+"An object ignores the X and Y I type"
+   A List or Grid Layout next to it places it. Change its Layout Order, turn
+   the layout off (eye button), or drag the object out of that parent.
+"An object disappeared after I put it inside a frame"
+   Its X and Y now count from the frame, and Clip children may cut it off.
+   Select it in the Hierarchy and set X and Y to 0.
+"Import Asset says the file is not a Toolbox asset"
+   Only .sfasset files made with Export as a Toolbox Asset work. A .sfproj is
+   a whole project: open it with File > Open.
+"An asset is empty and Output says its file is missing"
+   A file in the project's Assets folder was deleted or renamed outside
+   Stillframe. Put it back (Recycle Bin), or open the asset (double-click
+   it in the Assets panel) and press Replace….
+"The browser version says the project can only be opened in the desktop app"
+   Desktop projects keep assets in their Assets folder. Open it in the
+   desktop app and use File > Export Project Copy to get one file.
+"Pressing Play shows Nothing to Play Yet"
+   Set a title scene or a start map in Game Settings > Start.
+
 "Nothing happens when I press Z next to the NPC"
    Its trigger must be Action button, it should be Solid, and you must face
    it. Non-solid events are triggered by standing on them.
@@ -978,6 +1426,7 @@ EDITOR
   Ctrl+N new  Ctrl+O open  Ctrl+S save  Ctrl+Shift+S save as  Ctrl+I import
   Ctrl+Z undo  Ctrl+Y redo  F2 rename  F5 play  Ctrl+F5 play from start
   Shift+F5 stop  Ctrl+Shift+B download game  Ctrl+Shift+E export .exe
+  Ctrl+Shift+F find in project
 MAP EDITOR
   1-9 layers  T tiles  C collision  N events  V select  B pencil
   R rectangle  F fill  E eraser  I picker  G grid  Space+drag pan
