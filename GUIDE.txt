@@ -1,6 +1,6 @@
 ===============================================================================
                          STILLFRAME  -  THE COMPLETE GUIDE
-                  From zero to your first finished game (v0.8 alpha)
+               From zero to your first finished game (beta-1.0)
 ===============================================================================
 
 This guide assumes you know NOTHING about game making or programming.

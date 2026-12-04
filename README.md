@@ -25,7 +25,9 @@ Logic can be built three ways, and they can be mixed in one project: event comma
 
 ## Status
 
-Stillframe is in **alpha**. The current version is shown in the badge at the top and on the [Releases](../../releases) page. It is usable, but project files and the scripting API may still change between versions. Back up your projects before updating.
+Stillframe is in **beta** (beta-1.0). The current version is shown in the badge at the top and on the [Releases](../../releases) page. The project format and the scripting API are settled: updates during the beta fix bugs and add things, but don't change what your scripts and project files mean. Projects from older alpha versions are upgraded automatically when you open them. Back up your projects before updating, and please [report bugs](../../issues): finding them is what the beta is for.
+
+The editor tells you when a newer version is out (Help > Check for Updates).
 
 ## Download
 
